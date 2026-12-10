@@ -18,6 +18,7 @@ package com.prowidesoftware.swift.model.mt;
 import com.prowidesoftware.swift.model.*;
 import java.util.Calendar;
 import java.util.Optional;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * Default implementation of MT messages metadata extraction.
@@ -109,6 +110,17 @@ public class DefaultMtMetadataStrategy implements MessageMetadataStrategy {
     @Override
     public Optional<String> identifier(AbstractMessage message) {
         return Optional.ofNullable(SwiftMessageUtils.identifier(asSwiftMessage(message)));
+    }
+
+    /**
+     * Extracts the MT variant, such as STP, COV or REMIT, using {@link SwiftMessage#getMtId()}
+     * @since 10.3.21
+     */
+    @Override
+    public Optional<String> subType(AbstractMessage message) {
+        final SwiftMessage swiftMessage = asSwiftMessage(message);
+        final MtId id = swiftMessage != null ? swiftMessage.getMtId() : null;
+        return id != null ? Optional.ofNullable(StringUtils.trimToNull(id.getVariant())) : Optional.empty();
     }
 
     /**

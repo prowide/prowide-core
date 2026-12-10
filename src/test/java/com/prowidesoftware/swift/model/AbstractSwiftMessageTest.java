@@ -96,4 +96,98 @@ public class AbstractSwiftMessageTest {
         assertEquals(source.getUetr(), target.getUetr());
         assertEquals("eb6305c9-1f7f-49de-aed0-16487c27b42d", target.getUetr());
     }
+
+    @Test
+    public void addStatusRecordsCreatedByOnTheFirstStatusOnly() {
+        MtSwiftMessage msg = new MtSwiftMessage();
+        assertNull(msg.getCreatedBy());
+        assertNull(msg.getUpdatedBy());
+
+        msg.addStatus(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
+        assertEquals("alice", msg.getCreatedBy());
+        assertEquals("alice", msg.getUpdatedBy());
+
+        msg.addStatus(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
+        assertEquals("alice", msg.getCreatedBy());
+        assertEquals("bob", msg.getUpdatedBy());
+    }
+
+    @Test
+    public void addStatusRecoversCreatedByFromTheFirstStatusOfAnExistingTrail() {
+        // a message stored before the attributes existed: it has a trail, and no created by
+        MtSwiftMessage msg = new MtSwiftMessage();
+        msg.getStatusTrail().add(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
+        msg.getStatusTrail().add(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
+        assertNull(msg.getCreatedBy());
+
+        msg.addStatus(new SwiftMessageStatusInfo("authorized", "carol", "AUTHORIZED"));
+        assertEquals("alice", msg.getCreatedBy());
+        assertEquals("carol", msg.getUpdatedBy());
+    }
+
+    @Test
+    public void addStatusDoesNotTakeALaterStatusForTheCreation() {
+        // the first status has no user, as for a message received from a channel
+        MtSwiftMessage msg = new MtSwiftMessage();
+        msg.addStatus(new SwiftMessageStatusInfo("received", null, "RECEIVED"));
+        assertNull(msg.getCreatedBy());
+
+        msg.addStatus(new SwiftMessageStatusInfo("authorized", "carol", "AUTHORIZED"));
+        assertNull(msg.getCreatedBy());
+        assertEquals("carol", msg.getUpdatedBy());
+    }
+
+    @Test
+    public void addStatusKeepsACreatedByAlreadySet() {
+        MtSwiftMessage msg = new MtSwiftMessage();
+        msg.setCreatedBy("alice");
+        msg.addStatus(new SwiftMessageStatusInfo("loaded", "bob", "LOADED"));
+        assertEquals("alice", msg.getCreatedBy());
+        assertEquals("bob", msg.getUpdatedBy());
+    }
+
+    @Test
+    public void copyToRebuildsCreatedByAndUpdatedByFromTheCopiedTrail() {
+        MtSwiftMessage source = new MtSwiftMessage();
+        source.getStatusTrail().add(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
+        source.addStatus(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
+        source.setSubType("STP");
+        source.updateSender(PartyIdentifier.of("USABA", "026009593"));
+        source.updateReceiver(PartyIdentifier.bic("BBBBUS33XXX"));
+
+        MtSwiftMessage target = new MtSwiftMessage();
+        target.setCreatedBy("stale");
+        target.setUpdatedBy("stale");
+        source.copyTo(target);
+
+        assertEquals("alice", target.getCreatedBy());
+        assertEquals("bob", target.getUpdatedBy());
+        assertEquals("STP", target.getSubType());
+        assertEquals(PartyIdentifier.of("USABA", "026009593"), target.senderParty());
+        assertEquals(PartyIdentifier.bic("BBBBUS33XXX"), target.receiverParty());
+        assertNull(target.getReceiverScheme());
+
+        MtSwiftMessage empty = new MtSwiftMessage();
+        empty.copyTo(target);
+        assertNull(target.getCreatedBy());
+        assertNull(target.getUpdatedBy());
+        assertNull(target.senderParty());
+    }
+
+    @Test
+    public void newAttributesAreNotPartOfEquals() {
+        MtSwiftMessage a = new MtSwiftMessage();
+        MtSwiftMessage b = new MtSwiftMessage();
+        b.setLastModified(a.getLastModified());
+        b.setCreationDate(a.getCreationDate());
+        assertEquals(a, b);
+
+        b.setSubType("STP");
+        b.setSenderScheme("USABA");
+        b.setReceiverScheme("USPID");
+        b.setCreatedBy("alice");
+        b.setUpdatedBy("bob");
+        assertEquals(a, b);
+        assertEquals(a.hashCode(), b.hashCode());
+    }
 }

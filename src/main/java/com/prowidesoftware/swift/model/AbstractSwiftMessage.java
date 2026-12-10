@@ -172,6 +172,36 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
     private String uetr;
 
     /**
+     * @since 10.3.21
+     */
+    @Column(name = "sub_type", length = 50)
+    private String subType;
+
+    /**
+     * @since 10.3.21
+     */
+    @Column(name = "sender_scheme", length = 10)
+    private String senderScheme;
+
+    /**
+     * @since 10.3.21
+     */
+    @Column(name = "receiver_scheme", length = 10)
+    private String receiverScheme;
+
+    /**
+     * @since 10.3.21
+     */
+    @Column(name = "created_by", length = 100)
+    private String createdBy;
+
+    /**
+     * @since 10.3.21
+     */
+    @Column(name = "updated_by", length = 100)
+    private String updatedBy;
+
+    /**
      * Empty constructor provided for the ORM only, use one of the specific constructors instead.
      *
      * @since 7.7
@@ -567,6 +597,11 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
     /**
      * Adds a status to the message's status trail and current status attribute, initializing the statuses trail list if necessary.
      *
+     * <p>The creation user of the status is also recorded in {@link #getUpdatedBy()}. When {@link #getCreatedBy()}
+     * is not set, it is taken from the first status of the trail: the added one for a new message, and the status
+     * the trail started with for a message stored before these attributes existed. A later status is never taken
+     * for the creation of the message.
+     *
      * @param status the status to add
      */
     public void addStatus(SwiftMessageStatusInfo status) {
@@ -576,6 +611,11 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
             }
             this.statusTrail.add(status);
             setStatus(status.getName());
+            if (this.createdBy == null) {
+                final SwiftMessageStatusInfo first = this.statusTrail.get(0);
+                this.createdBy = first != null ? first.getCreationUser() : null;
+            }
+            this.updatedBy = status.getCreationUser();
         }
     }
 
@@ -970,6 +1010,9 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
         msg.setLastModified(getLastModified());
         msg.setCreationDate(getCreationDate());
 
+        // created by and updated by are rebuilt from the copied trail by addStatus
+        msg.setCreatedBy(null);
+        msg.setUpdatedBy(null);
         msg.setStatusTrail(null);
         for (SwiftMessageStatusInfo status : getStatusTrail()) {
             msg.addStatus(new SwiftMessageStatusInfo(
@@ -997,6 +1040,9 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
         msg.setValueDate(getValueDate());
         msg.setTradeDate(getTradeDate());
         msg.setUetr(getUetr());
+        msg.setSubType(getSubType());
+        msg.setSenderScheme(getSenderScheme());
+        msg.setReceiverScheme(getReceiverScheme());
 
         msg.setRevisions(null);
         for (SwiftMessageRevision rev : getRevisions()) {
@@ -1471,5 +1517,158 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      */
     public void setUetr(String uetr) {
         this.uetr = uetr;
+    }
+
+    /**
+     * Sub-type of the message, qualifying the message type in {@link #getIdentifier()}.<br>
+     * For MT messages this is the variant, such as STP, COV or REMIT. For MX messages this is the business service
+     * of the Application Header. It is null when the message has none.
+     *
+     * @return the message sub-type or null
+     * @since 10.3.21
+     */
+    public String getSubType() {
+        return subType;
+    }
+
+    /**
+     * This field is automatically set by the <strong>constructor</strong> or when the message is updated by using a specific subclass <strong>update</strong> method.
+     *
+     * @param subType the message sub-type
+     * @since 10.3.21
+     */
+    public void setSubType(String subType) {
+        this.subType = subType;
+    }
+
+    /**
+     * Identification scheme of the value in {@link #getSender()}.<br>
+     * It is null when the sender is a BIC, and the clearing system code (for example USABA) when the sender is a
+     * clearing system member identification. Null means BIC and nothing else.
+     *
+     * @return the identification scheme of the sender, or null for a BIC
+     * @see #senderParty()
+     * @since 10.3.21
+     */
+    public String getSenderScheme() {
+        return senderScheme;
+    }
+
+    /**
+     * @param senderScheme the identification scheme of the sender, null for a BIC
+     * @since 10.3.21
+     */
+    public void setSenderScheme(String senderScheme) {
+        this.senderScheme = senderScheme;
+    }
+
+    /**
+     * Identification scheme of the value in {@link #getReceiver()}.<br>
+     * It is null when the receiver is a BIC, and the clearing system code (for example USABA) when the receiver is a
+     * clearing system member identification. Null means BIC and nothing else.
+     *
+     * @return the identification scheme of the receiver, or null for a BIC
+     * @see #receiverParty()
+     * @since 10.3.21
+     */
+    public String getReceiverScheme() {
+        return receiverScheme;
+    }
+
+    /**
+     * @param receiverScheme the identification scheme of the receiver, null for a BIC
+     * @since 10.3.21
+     */
+    public void setReceiverScheme(String receiverScheme) {
+        this.receiverScheme = receiverScheme;
+    }
+
+    /**
+     * The sender as the pair of its identification scheme and its identifier, which together are the identity of
+     * the party: {@link #getSender()} alone is not, when the scheme is present.
+     *
+     * @return the sender identification, or null if the message has no sender
+     * @since 10.3.21
+     */
+    public PartyIdentifier senderParty() {
+        return StringUtils.isBlank(this.sender) ? null : PartyIdentifier.of(this.senderScheme, this.sender);
+    }
+
+    /**
+     * The receiver as the pair of its identification scheme and its identifier, which together are the identity of
+     * the party: {@link #getReceiver()} alone is not, when the scheme is present.
+     *
+     * @return the receiver identification, or null if the message has no receiver
+     * @since 10.3.21
+     */
+    public PartyIdentifier receiverParty() {
+        return StringUtils.isBlank(this.receiver) ? null : PartyIdentifier.of(this.receiverScheme, this.receiver);
+    }
+
+    /**
+     * Sets the sender and its identification scheme together, so the pair stays consistent.
+     *
+     * @param party the sender identification, or null to clear both the sender and its scheme
+     * @since 10.3.21
+     */
+    public void updateSender(PartyIdentifier party) {
+        this.sender = party != null ? party.getValue() : null;
+        this.senderScheme = party != null ? party.getScheme() : null;
+    }
+
+    /**
+     * Sets the receiver and its identification scheme together, so the pair stays consistent.
+     *
+     * @param party the receiver identification, or null to clear both the receiver and its scheme
+     * @since 10.3.21
+     */
+    public void updateReceiver(PartyIdentifier party) {
+        this.receiver = party != null ? party.getValue() : null;
+        this.receiverScheme = party != null ? party.getScheme() : null;
+    }
+
+    /**
+     * Creation user of the first status of the trail, recorded by {@link #addStatus(SwiftMessageStatusInfo)}.<br>
+     * It is null when the first status has no user, and for a message whose trail was started before this
+     * attribute existed until its next status is added; the status trail remains the complete record.
+     *
+     * @return the user that created the message, or null
+     * @since 10.3.21
+     */
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    /**
+     * This field is automatically set by {@link #addStatus(SwiftMessageStatusInfo)}.
+     *
+     * @param createdBy the user that created the message
+     * @since 10.3.21
+     */
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    /**
+     * Creation user of the last status added to the trail, meaning the actor of the current status, recorded by
+     * {@link #addStatus(SwiftMessageStatusInfo)}.<br>
+     * It is null when that status has no user, and for a message with no status added since this attribute
+     * exists; the status trail remains the complete record.
+     *
+     * @return the user of the current status, or null
+     * @since 10.3.21
+     */
+    public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    /**
+     * This field is automatically set by {@link #addStatus(SwiftMessageStatusInfo)}.
+     *
+     * @param updatedBy the user of the current status
+     * @since 10.3.21
+     */
+    public void setUpdatedBy(String updatedBy) {
+        this.updatedBy = updatedBy;
     }
 }

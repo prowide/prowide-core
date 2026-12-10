@@ -346,7 +346,8 @@ public class MtSwiftMessage extends AbstractSwiftMessage {
      * Applies the given strategy to extract metadata from the SwiftMessage model.
      * <p>
      * This method only updates the attributes extracted via the strategy implementation. Existing values are not
-     * cleared. They are only updated if the strategy returns a value for the corresponding metadata.
+     * cleared. They are only updated if the strategy returns a value for the corresponding metadata. The exception
+     * is the sub-type, which is always set to what the strategy returns for the message.
      *
      * @param model   the SwiftMessage model to extract metadata from
      * @param strategy the strategy to use for extracting metadata
@@ -376,13 +377,16 @@ public class MtSwiftMessage extends AbstractSwiftMessage {
         strategy.tradeDate(mt).ifPresent(this::setTradeDate);
 
         // SENDER
-        strategy.sender(mt).ifPresent(this::setSender);
+        strategy.senderParty(mt).ifPresent(this::updateSender);
 
         // RECEIVER
-        strategy.receiver(mt).ifPresent(this::setReceiver);
+        strategy.receiverParty(mt).ifPresent(this::updateReceiver);
 
         // IDENTIFIER
         strategy.identifier(mt).ifPresent(this::setIdentifier);
+
+        // SUB-TYPE, cleared when the message has none so it never outlives a change of the message type
+        setSubType(strategy.subType(mt).orElse(null));
 
         // CHECKSUM
         String checksum = strategy.checksum(mt);
