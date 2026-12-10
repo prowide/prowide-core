@@ -293,4 +293,41 @@ class DefaultMtMetadataStrategyTest {
         assertNull(mt.getSenderScheme());
         assertNull(mt.getSubType());
     }
+
+    @Test
+    public void testStrategyImplementingTheInterfaceWithSenderOnly() {
+        // written against the interface before senderParty, receiverParty and subType existed
+        MessageMetadataStrategy legacy = new MessageMetadataStrategy() {
+            @Override
+            public Optional<String> reference(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<Money> amount(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<Calendar> valueDate(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<Calendar> tradeDate(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<String> sender(AbstractMessage message) {
+                return Optional.of("CCCCUS33XXX");
+            }
+        };
+        MtSwiftMessage mt = new MtSwiftMessage(
+                "{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{3:{119:STP}}{4:\n" + ":20:REF\n" + "-}", legacy);
+        assertEquals("CCCCUS33XXX", mt.getSender());
+        assertNull(mt.getSenderScheme());
+        // the sub-type comes from the strategy only, so such a strategy yields none
+        assertNull(mt.getSubType());
+    }
 }

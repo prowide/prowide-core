@@ -147,7 +147,7 @@ public class AbstractSwiftMessageTest {
     }
 
     @Test
-    public void copyToRebuildsCreatedByAndUpdatedByFromTheCopiedTrail() {
+    public void copyToCarriesTheNewAttributes() {
         MtSwiftMessage source = new MtSwiftMessage();
         source.getStatusTrail().add(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
         source.addStatus(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
@@ -172,6 +172,36 @@ public class AbstractSwiftMessageTest {
         assertNull(target.getCreatedBy());
         assertNull(target.getUpdatedBy());
         assertNull(target.senderParty());
+    }
+
+    @Test
+    public void copyToCopiesCreatedByAndUpdatedByAsTheyAre() {
+        // set by the caller, and different from the users of the trail
+        MtSwiftMessage source = new MtSwiftMessage();
+        source.setCreatedBy("alice");
+        source.addStatus(new SwiftMessageStatusInfo("loaded", "bob", "LOADED"));
+        source.setUpdatedBy("carol");
+
+        MtSwiftMessage target = new MtSwiftMessage();
+        source.copyTo(target);
+        assertEquals("alice", target.getCreatedBy());
+        assertEquals("carol", target.getUpdatedBy());
+
+        // no trail, as in a message read from JSON
+        MtSwiftMessage noTrail = new MtSwiftMessage();
+        noTrail.setCreatedBy("alice");
+        noTrail.setUpdatedBy("bob");
+        noTrail.copyTo(target);
+        assertEquals("alice", target.getCreatedBy());
+        assertEquals("bob", target.getUpdatedBy());
+
+        // a message stored before the attributes existed stays without them in the copy
+        MtSwiftMessage old = new MtSwiftMessage();
+        old.getStatusTrail().add(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
+        old.copyTo(target);
+        assertNull(target.getCreatedBy());
+        assertNull(target.getUpdatedBy());
+        assertEquals(1, target.getStatusTrail().size());
     }
 
     @Test

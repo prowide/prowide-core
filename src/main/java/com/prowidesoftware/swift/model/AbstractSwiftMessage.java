@@ -524,6 +524,9 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
     /**
      * This field is automatically set by the <strong>constructor</strong> or when the message is updated by using a specific subclass <strong>update</strong> method.
      *
+     * <p>The {@link #getSenderScheme() sender scheme} is not changed by this method; use
+     * {@link #updateSender(PartyIdentifier)} to set the sender and its scheme together.
+     *
      * @param sender the sender address
      */
     public void setSender(String sender) {
@@ -542,6 +545,9 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
 
     /**
      * This field is automatically set by the <strong>constructor</strong> or when the message is updated by using a specific subclass <strong>update</strong> method.
+     *
+     * <p>The {@link #getReceiverScheme() receiver scheme} is not changed by this method; use
+     * {@link #updateReceiver(PartyIdentifier)} to set the receiver and its scheme together.
      *
      * @param receiver the receiver address
      */
@@ -1010,9 +1016,6 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
         msg.setLastModified(getLastModified());
         msg.setCreationDate(getCreationDate());
 
-        // created by and updated by are rebuilt from the copied trail by addStatus
-        msg.setCreatedBy(null);
-        msg.setUpdatedBy(null);
         msg.setStatusTrail(null);
         for (SwiftMessageStatusInfo status : getStatusTrail()) {
             msg.addStatus(new SwiftMessageStatusInfo(
@@ -1022,6 +1025,9 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
                     status.getName(),
                     status.getData()));
         }
+        // copied as they are, after the trail: addStatus records them while the trail is replayed
+        msg.setCreatedBy(getCreatedBy());
+        msg.setUpdatedBy(getUpdatedBy());
         msg.setStatus(getStatus());
 
         msg.setNotes(null);
