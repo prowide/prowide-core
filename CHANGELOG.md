@@ -1,6 +1,7 @@
 # Prowide Core - CHANGELOG
 
 #### 10.3.21 - SNAPSHOT
+  * Feat: `AbstractSwiftMessage` adds the nullable attributes sub-type (MT variant), sender and receiver scheme, created by and updated by; a `swift_msg` table not created by the library needs the five new columns, see the entity mapping; `fromJson` takes created by and updated by from the status trail, not from the JSON attributes; the new `MessageParty` pairs a sender or receiver with its scheme
   * Feat: IBAN BBAN structures updated to the IBAN Registry Release 103, adding Honduras (HN) and updating BH, BR, BY, DJ, MU and SC
 
 #### 10.3.20 - October 2026
