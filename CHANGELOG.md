@@ -3,6 +3,8 @@
 #### 10.3.21 - SNAPSHOT
   * Feat: `AbstractSwiftMessage` adds the nullable attributes sub-type (MT variant), sender and receiver scheme, created by and updated by; a `swift_msg` table not created by the library needs the five new columns, see the entity mapping; `fromJson` takes created by and updated by from the status trail, not from the JSON attributes; the new `MessageParty` pairs a sender or receiver with its scheme
   * Feat: IBAN BBAN structures updated to the IBAN Registry Release 103, adding Honduras (HN) and updating BH, BR, BY, DJ, MU and SC
+  * Updated apache-commons-lang3 from 3.20.0 to 3.22.0
+  * Updated gson from 2.14.0 to 2.15.0
 
 #### 10.3.20 - October 2026
   * Fix: in MT300 subsequence D1 field 57a is mandatory, so the sequence is delimited by 17A..57a with 58a as the only optional tail; scheme constants drop eight codes that MT416 field 23E no longer admits
