@@ -19,33 +19,33 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class PartyIdentifierTest {
+public class MessagePartyTest {
 
     @Test
     public void bicHasNoScheme() {
-        PartyIdentifier bic = PartyIdentifier.bic("AAAAUS33XXX");
+        MessageParty bic = MessageParty.bic("AAAAUS33XXX");
         assertTrue(bic.isBic());
         assertNull(bic.getScheme());
         assertEquals("AAAAUS33XXX", bic.getValue());
         assertEquals("AAAAUS33XXX", bic.toString());
         // a blank scheme is a BIC as well, never an unknown scheme
-        assertEquals(bic, PartyIdentifier.of(" ", "AAAAUS33XXX"));
+        assertEquals(bic, MessageParty.of(" ", "AAAAUS33XXX"));
     }
 
     @Test
     public void theIdentityIsTheSchemeAndTheValue() {
-        PartyIdentifier aba = PartyIdentifier.of("USABA", "026009593");
+        MessageParty aba = MessageParty.of("USABA", "026009593");
         assertFalse(aba.isBic());
         assertEquals("USABA/026009593", aba.toString());
-        assertEquals(aba, PartyIdentifier.of("USABA", "026009593"));
-        assertEquals(aba.hashCode(), PartyIdentifier.of("USABA", "026009593").hashCode());
-        assertNotEquals(aba, PartyIdentifier.of("OTHER", "026009593"));
-        assertNotEquals(aba, PartyIdentifier.bic("026009593"));
+        assertEquals(aba, MessageParty.of("USABA", "026009593"));
+        assertEquals(aba.hashCode(), MessageParty.of("USABA", "026009593").hashCode());
+        assertNotEquals(aba, MessageParty.of("OTHER", "026009593"));
+        assertNotEquals(aba, MessageParty.bic("026009593"));
     }
 
     @Test
     public void theValueIsRequired() {
-        assertThrows(NullPointerException.class, () -> PartyIdentifier.bic(null));
-        assertThrows(NullPointerException.class, () -> PartyIdentifier.of("USABA", " "));
+        assertThrows(NullPointerException.class, () -> MessageParty.bic(null));
+        assertThrows(NullPointerException.class, () -> MessageParty.of("USABA", " "));
     }
 }

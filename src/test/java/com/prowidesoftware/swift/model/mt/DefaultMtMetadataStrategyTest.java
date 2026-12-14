@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.prowidesoftware.swift.model.AbstractMessage;
 import com.prowidesoftware.swift.model.MessageMetadataStrategy;
+import com.prowidesoftware.swift.model.MessageParty;
 import com.prowidesoftware.swift.model.Money;
 import com.prowidesoftware.swift.model.MtSwiftMessage;
-import com.prowidesoftware.swift.model.PartyIdentifier;
 import com.prowidesoftware.swift.model.SwiftMessageUtils;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -267,8 +267,8 @@ class DefaultMtMetadataStrategyTest {
     public void testSenderAndReceiverAreBicsWithNoScheme() {
         MtSwiftMessage mt =
                 MtSwiftMessage.parse("{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{4:\n" + ":20:REF\n" + "-}");
-        assertEquals(PartyIdentifier.bic("AAAAUS33XXX"), mt.senderParty());
-        assertEquals(PartyIdentifier.bic("BBBBUS33XXX"), mt.receiverParty());
+        assertEquals(MessageParty.bic("AAAAUS33XXX"), mt.senderParty());
+        assertEquals(MessageParty.bic("BBBBUS33XXX"), mt.receiverParty());
         assertNull(mt.getSenderScheme());
         assertNull(mt.getReceiverScheme());
     }

@@ -152,8 +152,8 @@ public class AbstractSwiftMessageTest {
         source.getStatusTrail().add(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
         source.addStatus(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
         source.setSubType("STP");
-        source.updateSender(PartyIdentifier.of("USABA", "026009593"));
-        source.updateReceiver(PartyIdentifier.bic("BBBBUS33XXX"));
+        source.updateSender(MessageParty.of("USABA", "026009593"));
+        source.updateReceiver(MessageParty.bic("BBBBUS33XXX"));
 
         MtSwiftMessage target = new MtSwiftMessage();
         target.setCreatedBy("stale");
@@ -163,8 +163,8 @@ public class AbstractSwiftMessageTest {
         assertEquals("alice", target.getCreatedBy());
         assertEquals("bob", target.getUpdatedBy());
         assertEquals("STP", target.getSubType());
-        assertEquals(PartyIdentifier.of("USABA", "026009593"), target.senderParty());
-        assertEquals(PartyIdentifier.bic("BBBBUS33XXX"), target.receiverParty());
+        assertEquals(MessageParty.of("USABA", "026009593"), target.senderParty());
+        assertEquals(MessageParty.bic("BBBBUS33XXX"), target.receiverParty());
         assertNull(target.getReceiverScheme());
 
         MtSwiftMessage empty = new MtSwiftMessage();

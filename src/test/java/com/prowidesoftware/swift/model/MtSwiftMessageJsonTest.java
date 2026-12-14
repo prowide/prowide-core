@@ -183,18 +183,39 @@ public class MtSwiftMessageJsonTest {
     }
 
     @Test
+    public void testCreatedByAndUpdatedByAreReadFromTheStatusTrail() {
+        MtSwiftMessage mt = new MtSwiftMessage("{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{4:\n:20:REF\n-}");
+        mt.addStatus(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
+        mt.addStatus(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
+        JsonObject tampered = JsonParser.parseString(mt.toJson()).getAsJsonObject();
+        tampered.addProperty("createdBy", "mallory");
+        tampered.addProperty("updatedBy", "mallory");
+        String json = tampered.toString();
+
+        MtSwiftMessage read = MtSwiftMessage.fromJson(json);
+        assertEquals("alice", read.getCreatedBy());
+        assertEquals("bob", read.getUpdatedBy());
+
+        // without a trail the attributes sent in the JSON are not kept either
+        MtSwiftMessage noTrail = MtSwiftMessage.fromJson(
+                "{\"identifier\":\"fin.103\",\"createdBy\":\"mallory\",\"updatedBy\":\"mallory\"}");
+        assertNull(noTrail.getCreatedBy());
+        assertNull(noTrail.getUpdatedBy());
+    }
+
+    @Test
     public void testNewAttributesRoundTripAndAreOmittedWhenNull() {
         MtSwiftMessage mt = new MtSwiftMessage(
                 "{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{3:{119:STP}}{4:\n" + ":20:REF\n" + "-}");
         mt.addStatus(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
         mt.addStatus(new SwiftMessageStatusInfo("verified", "bob", "VERIFIED"));
-        mt.updateSender(PartyIdentifier.of("USABA", "026009593"));
+        mt.updateSender(MessageParty.of("USABA", "026009593"));
 
         MtSwiftMessage read = MtSwiftMessage.fromJson(mt.toJson());
         assertEquals("STP", read.getSubType());
         assertEquals("alice", read.getCreatedBy());
         assertEquals("bob", read.getUpdatedBy());
-        assertEquals(PartyIdentifier.of("USABA", "026009593"), read.senderParty());
+        assertEquals(MessageParty.of("USABA", "026009593"), read.senderParty());
         assertNull(read.getReceiverScheme());
 
         // a message without the new attributes serializes exactly the attributes of the previous versions
@@ -205,14 +226,15 @@ public class MtSwiftMessageJsonTest {
     }
 
     @Test
-    public void testJsonOfAPreviousVersionIsReadWithNullNewAttributes() {
+    public void testJsonOfAPreviousVersionIsReadWithUsersFromItsTrail() {
         String json = "{\"schemaVersion\": 4, \"identifier\": \"fin.103\", \"sender\": \"AAAAUS33XXX\","
                 + " \"statusTrail\": [{\"name\": \"LOADED\", \"creationUser\": \"alice\"}], \"status\": \"LOADED\"}";
         MtSwiftMessage read = MtSwiftMessage.fromJson(json);
         assertEquals("LOADED", read.getStatus());
         assertNull(read.getSubType());
         assertNull(read.getSenderScheme());
-        assertNull(read.getCreatedBy());
-        assertNull(read.getUpdatedBy());
+        // the users are not in a JSON of a previous version, they come from its status trail
+        assertEquals("alice", read.getCreatedBy());
+        assertEquals("alice", read.getUpdatedBy());
     }
 }

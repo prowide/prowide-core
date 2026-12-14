@@ -525,7 +525,7 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      * This field is automatically set by the <strong>constructor</strong> or when the message is updated by using a specific subclass <strong>update</strong> method.
      *
      * <p>The {@link #getSenderScheme() sender scheme} is not changed by this method; use
-     * {@link #updateSender(PartyIdentifier)} to set the sender and its scheme together.
+     * {@link #updateSender(MessageParty)} to set the sender and its scheme together.
      *
      * @param sender the sender address
      */
@@ -547,7 +547,7 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      * This field is automatically set by the <strong>constructor</strong> or when the message is updated by using a specific subclass <strong>update</strong> method.
      *
      * <p>The {@link #getReceiverScheme() receiver scheme} is not changed by this method; use
-     * {@link #updateReceiver(PartyIdentifier)} to set the receiver and its scheme together.
+     * {@link #updateReceiver(MessageParty)} to set the receiver and its scheme together.
      *
      * @param receiver the receiver address
      */
@@ -623,6 +623,24 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
             }
             this.updatedBy = status.getCreationUser();
         }
+    }
+
+    /**
+     * Sets {@link #getCreatedBy()} and {@link #getUpdatedBy()} from the creation user of the first and of the last
+     * status of the trail, or null without a trail.
+     *
+     * <p>Used when a message is read from JSON: the two attributes are written to the JSON, but on input they are
+     * taken from the status trail and not from the JSON attributes, so a JSON payload cannot set them apart from the
+     * statuses it carries.
+     *
+     * @since 10.3.21
+     */
+    protected void setUsersFromStatusTrail() {
+        final List<SwiftMessageStatusInfo> trail = this.statusTrail;
+        final SwiftMessageStatusInfo first = trail == null || trail.isEmpty() ? null : trail.get(0);
+        final SwiftMessageStatusInfo last = trail == null || trail.isEmpty() ? null : trail.get(trail.size() - 1);
+        this.createdBy = first != null ? first.getCreationUser() : null;
+        this.updatedBy = last != null ? last.getCreationUser() : null;
     }
 
     /**
@@ -1596,8 +1614,8 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      * @return the sender identification, or null if the message has no sender
      * @since 10.3.21
      */
-    public PartyIdentifier senderParty() {
-        return StringUtils.isBlank(this.sender) ? null : PartyIdentifier.of(this.senderScheme, this.sender);
+    public MessageParty senderParty() {
+        return StringUtils.isBlank(this.sender) ? null : MessageParty.of(this.senderScheme, this.sender);
     }
 
     /**
@@ -1607,8 +1625,8 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      * @return the receiver identification, or null if the message has no receiver
      * @since 10.3.21
      */
-    public PartyIdentifier receiverParty() {
-        return StringUtils.isBlank(this.receiver) ? null : PartyIdentifier.of(this.receiverScheme, this.receiver);
+    public MessageParty receiverParty() {
+        return StringUtils.isBlank(this.receiver) ? null : MessageParty.of(this.receiverScheme, this.receiver);
     }
 
     /**
@@ -1617,7 +1635,7 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      * @param party the sender identification, or null to clear both the sender and its scheme
      * @since 10.3.21
      */
-    public void updateSender(PartyIdentifier party) {
+    public void updateSender(MessageParty party) {
         this.sender = party != null ? party.getValue() : null;
         this.senderScheme = party != null ? party.getScheme() : null;
     }
@@ -1628,7 +1646,7 @@ public abstract class AbstractSwiftMessage implements Serializable, JsonSerializ
      * @param party the receiver identification, or null to clear both the receiver and its scheme
      * @since 10.3.21
      */
-    public void updateReceiver(PartyIdentifier party) {
+    public void updateReceiver(MessageParty party) {
         this.receiver = party != null ? party.getValue() : null;
         this.receiverScheme = party != null ? party.getScheme() : null;
     }

@@ -32,15 +32,47 @@ import org.apache.commons.lang3.StringUtils;
  *
  * <p>A null scheme means BIC and nothing else, it is never used for an unknown scheme.
  *
+ * <h2>Examples</h2>
+ *
+ * <p>A party identified by a BIC, as in every MT and in an MX business header:
+ * <pre>{@code
+ * MessageParty.bic("AAAAUS33XXX");            // toString(): AAAAUS33XXX, isBic(): true
+ * }</pre>
+ *
+ * <p>A party identified by its clearing system member identification, taken from an ISO 20022 agent such as:
+ * <pre>{@code
+ * <InstgAgt>
+ *   <FinInstnId>
+ *     <ClrSysMmbId>
+ *       <ClrSysId><Cd>USABA</Cd></ClrSysId>
+ *       <MmbId>026009593</MmbId>
+ *     </ClrSysMmbId>
+ *   </FinInstnId>
+ * </InstgAgt>
+ * }</pre>
+ * is created with the clearing system code as the scheme and the member identification as the value:
+ * <pre>{@code
+ * MessageParty.of("USABA", "026009593");      // Fedwire routing number, toString(): USABA/026009593
+ * MessageParty.of("USPID", "0959");           // CHIPS participant identifier
+ * MessageParty.of("GBDSC", "401276");         // UK domestic sort code
+ * MessageParty.of("DEBLZ", "37040044");       // German Bankleitzahl
+ * MessageParty.of("CACPA", "000312345");      // Canadian Payments Association routing number
+ * }</pre>
+ *
+ * <p>The codes above belong to the ISO 20022 external code list ExternalClearingSystemIdentification1Code. A
+ * proprietary clearing system identification (ClrSysId/Prtry) is used as the scheme in the same way. A member
+ * identification that comes without any clearing system identification has no scheme to pair with, and must not
+ * be created with a null scheme, since that would read as a BIC.
+ *
  * @since 10.3.21
  */
-public final class PartyIdentifier implements Serializable {
+public final class MessageParty implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private final String scheme;
     private final String value;
 
-    private PartyIdentifier(final String scheme, final String value) {
+    private MessageParty(final String scheme, final String value) {
         this.scheme = StringUtils.trimToNull(scheme);
         this.value = Objects.requireNonNull(StringUtils.trimToNull(value), "the party identifier value is required");
     }
@@ -52,8 +84,8 @@ public final class PartyIdentifier implements Serializable {
      * @return the identifier with a null scheme
      * @throws NullPointerException if the BIC is null or blank
      */
-    public static PartyIdentifier bic(final String bic) {
-        return new PartyIdentifier(null, bic);
+    public static MessageParty bic(final String bic) {
+        return new MessageParty(null, bic);
     }
 
     /**
@@ -64,8 +96,8 @@ public final class PartyIdentifier implements Serializable {
      * @return the identifier
      * @throws NullPointerException if the value is null or blank
      */
-    public static PartyIdentifier of(final String scheme, final String value) {
-        return new PartyIdentifier(scheme, value);
+    public static MessageParty of(final String scheme, final String value) {
+        return new MessageParty(scheme, value);
     }
 
     /**
@@ -92,8 +124,8 @@ public final class PartyIdentifier implements Serializable {
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
-        if (!(o instanceof PartyIdentifier)) return false;
-        final PartyIdentifier that = (PartyIdentifier) o;
+        if (!(o instanceof MessageParty)) return false;
+        final MessageParty that = (MessageParty) o;
         return Objects.equals(scheme, that.scheme) && value.equals(that.value);
     }
 

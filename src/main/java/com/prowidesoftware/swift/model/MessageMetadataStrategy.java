@@ -82,8 +82,8 @@ public interface MessageMetadataStrategy {
      * This default implementation returns the {@link #sender(AbstractMessage)} as a BIC, with a null scheme.
      * @since 10.3.21
      */
-    default Optional<PartyIdentifier> senderParty(AbstractMessage message) {
-        return sender(message).filter(StringUtils::isNotBlank).map(PartyIdentifier::bic);
+    default Optional<MessageParty> senderParty(AbstractMessage message) {
+        return sender(message).filter(StringUtils::isNotBlank).map(MessageParty::bic);
     }
 
     /**
@@ -91,8 +91,8 @@ public interface MessageMetadataStrategy {
      * This default implementation returns the {@link #receiver(AbstractMessage)} as a BIC, with a null scheme.
      * @since 10.3.21
      */
-    default Optional<PartyIdentifier> receiverParty(AbstractMessage message) {
-        return receiver(message).filter(StringUtils::isNotBlank).map(PartyIdentifier::bic);
+    default Optional<MessageParty> receiverParty(AbstractMessage message) {
+        return receiver(message).filter(StringUtils::isNotBlank).map(MessageParty::bic);
     }
 
     /**
