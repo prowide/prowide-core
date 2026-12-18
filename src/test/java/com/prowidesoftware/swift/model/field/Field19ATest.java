@@ -20,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class Field19ATest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("19A", ":abc//errr123", ":SETT//CHF178626,04");
-    }
+public class Field19ATest {
 
     @Test
     public void testField19AString() {
@@ -167,5 +161,6 @@ public class Field19ATest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("19A", ":AB12//NUSD1234,5", ":AB12//USD1234,5");
+        FieldRoundTripAssert.assertRoundTrip("19A", ":abc//errr123", ":SETT//CHF178626,04");
     }
 }

@@ -26,13 +26,7 @@ import org.junit.jupiter.api.Test;
  * @author sebastian
  * @since 7.8.8
  */
-public class Field343Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("343", "101 202 103 202");
-    }
+public class Field343Test {
 
     @Test
     public void testParse343() {
@@ -52,5 +46,6 @@ public class Field343Test extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("343", "12345 12345 12345 12345");
+        FieldRoundTripAssert.assertRoundTrip("343", "101 202 103 202");
     }
 }

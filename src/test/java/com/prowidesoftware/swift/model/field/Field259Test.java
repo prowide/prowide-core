@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class Field259Test extends AbstractFieldTest {
+public class Field259Test {
 
     /**
      * <cat-output-type>
@@ -34,12 +34,6 @@ public class Field259Test extends AbstractFieldTest {
      * VNDZBET2AXXX 0025 9 050823 1548 1552
      */
     private static final String EXAMPLE1_FIELD_259 = "VNDZBET2AXXX0025905082315481552";
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("259", EXAMPLE1_FIELD_259);
-    }
 
     @Test
     public void testParse259Ex1() {
@@ -114,5 +108,6 @@ public class Field259Test extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("259", "AAAADEFFAXXX1234126013112301230");
+        FieldRoundTripAssert.assertRoundTrip("259", EXAMPLE1_FIELD_259);
     }
 }

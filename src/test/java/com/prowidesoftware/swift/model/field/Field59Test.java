@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.junit.jupiter.api.Test;
 
-public class Field59Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("59", "/acc\nbbb\nccc\nddd\neee");
-    }
+public class Field59Test {
 
     @Test
     public void testGetValue() {
@@ -148,5 +142,6 @@ public class Field59Test extends AbstractFieldTest {
                 "/ABCD\nABCD\nABCD\nA//B",
                 "/ABCD\nABCD\nABCD\nAB:CD",
                 "/ABCD\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("59", "/acc\nbbb\nccc\nddd\neee");
     }
 }

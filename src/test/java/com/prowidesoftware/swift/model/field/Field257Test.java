@@ -21,7 +21,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.Test;
 
-public class Field257Test extends AbstractFieldTest {
+public class Field257Test {
 
     /**
      * <input-time-range>
@@ -39,12 +39,6 @@ public class Field257Test extends AbstractFieldTest {
     private static final String EXAMPLE1_FIELD_257 = "FOOBARXXXXXX731019121213139999";
 
     private static final String EXAMPLE2_FIELD_257 = "FOOBARABCDEF210117111122223333";
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("257", EXAMPLE1_FIELD_257, EXAMPLE2_FIELD_257);
-    }
 
     @Test
     public void testParse257Ex1() {
@@ -115,5 +109,6 @@ public class Field257Test extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("257", "AAAADEFFAXXX260131123012301234", "AAAADEFFAXXX26013112301230");
+        FieldRoundTripAssert.assertRoundTrip("257", EXAMPLE1_FIELD_257, EXAMPLE2_FIELD_257);
     }
 }

@@ -19,13 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class Field94GTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("94G", ":PACO//Settled\nFully paid 49896.00 USD", ":SUBB//TYPE OF SAFEKEEPING/GS");
-    }
+public class Field94GTest {
 
     @Test
     void testRoundTrip() {
@@ -51,5 +45,7 @@ public class Field94GTest extends AbstractFieldTest {
                 ":AB12//ABCD\nA//B",
                 ":AB12//ABCD\nAB:CD",
                 ":AB12//ABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip(
+                "94G", ":PACO//Settled\nFully paid 49896.00 USD", ":SUBB//TYPE OF SAFEKEEPING/GS");
     }
 }

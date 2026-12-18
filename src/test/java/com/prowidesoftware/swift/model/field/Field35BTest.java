@@ -22,13 +22,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.Test;
 
-public class Field35BTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("35B", "ISIN HELLO\nAAAA\nBBBB\nCCCC", "AAAA\nBBBB\nCCCC\nDDDD");
-    }
+public class Field35BTest {
 
     @Test
     public void testParse() {
@@ -123,5 +117,6 @@ public class Field35BTest extends AbstractFieldTest {
                 "ISIN AB12CD34EFAB\nABCD\nABCD\nA//B",
                 "ISIN AB12CD34EFAB\nABCD\nABCD\nAB:CD",
                 "ISIN AB12CD34EFAB\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("35B", "ISIN HELLO\nAAAA\nBBBB\nCCCC", "AAAA\nBBBB\nCCCC\nDDDD");
     }
 }

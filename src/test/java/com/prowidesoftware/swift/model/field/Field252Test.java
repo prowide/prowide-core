@@ -25,13 +25,7 @@ import org.junit.jupiter.api.Test;
  *
  * @since 7.8.8
  */
-public class Field252Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("252", "MIR4567890123456789012345ENDMIR4567890123456789012345END11112222");
-    }
+public class Field252Test {
 
     @Test
     public void testParse252() {
@@ -49,5 +43,6 @@ public class Field252Test extends AbstractFieldTest {
                 "252",
                 "260131AAAADEFFAXXX1234123456260131AAAADEFFAXXX123412345612301230",
                 "260131AAAADEFFAXXX1234123456260131AAAADEFFAXXX1234123456");
+        FieldRoundTripAssert.assertRoundTrip("252", "MIR4567890123456789012345ENDMIR4567890123456789012345END11112222");
     }
 }

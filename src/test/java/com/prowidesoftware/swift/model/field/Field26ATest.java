@@ -20,21 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field26ATest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "26A",
-                "AAAABBBBCCCCDDDD/FFFF",
-                "68364118512/8516",
-                "68364119321/9330",
-                "68489165771/5775",
-                "68489166203/6212",
-                "68371148100/8104",
-                "68371148100");
-    }
+public class Field26ATest {
 
     /**
      * S[/S]
@@ -98,5 +84,18 @@ public class Field26ATest extends AbstractFieldTest {
         assertEquals("68371148100", f.getComponent1());
         assertNull(f.getComponent2());
         assertEquals("68371148100", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "26A",
+                "AAAABBBBCCCCDDDD/FFFF",
+                "68364118512/8516",
+                "68364119321/9330",
+                "68489165771/5775",
+                "68489166203/6212",
+                "68371148100/8104",
+                "68371148100");
     }
 }

@@ -19,13 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class Field57DTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("57D", "//\nBIODATA LIMITED\nLONDON WC1 23H\nUNITED KINGDOM", "//");
-    }
+public class Field57DTest {
 
     @Test
     public void testEmptyPartyField() {
@@ -72,5 +66,6 @@ public class Field57DTest extends AbstractFieldTest {
                 "/D/ABCD\nABCD\nABCD\nA//B",
                 "/D/ABCD\nABCD\nABCD\nAB:CD",
                 "/D/ABCD\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("57D", "//\nBIODATA LIMITED\nLONDON WC1 23H\nUNITED KINGDOM", "//");
     }
 }

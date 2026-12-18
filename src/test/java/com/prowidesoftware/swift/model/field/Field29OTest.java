@@ -25,13 +25,7 @@ import org.junit.jupiter.api.Test;
  *
  * @since 9.4.13
  */
-public class Field29OTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("29O", "ABCD/10231045");
-    }
+public class Field29OTest {
 
     /**
      * 4!c/<HHMM><HHMM>
@@ -87,5 +81,6 @@ public class Field29OTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("29O", "AB12/12301230");
+        FieldRoundTripAssert.assertRoundTrip("29O", "ABCD/10231045");
     }
 }

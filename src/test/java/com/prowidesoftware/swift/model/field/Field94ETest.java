@@ -19,17 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field94ETest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "94E",
-                ":ISSU//foo bar",
-                ":ISSU//foo bar\nsecond line\nthird line",
-                ":ISSU//foo bar \n second line \n third line ");
-    }
+public class Field94ETest {
 
     @Test
     public void testParser1() {
@@ -81,5 +71,10 @@ public class Field94ETest extends AbstractFieldTest {
                 ":AB12//ABCD\nABCD\nA//B",
                 ":AB12//ABCD\nABCD\nAB:CD",
                 ":AB12//ABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip(
+                "94E",
+                ":ISSU//foo bar",
+                ":ISSU//foo bar\nsecond line\nthird line",
+                ":ISSU//foo bar \n second line \n third line ");
     }
 }

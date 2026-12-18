@@ -20,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class Field71BTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("71B", "/ACGH/B/EUR1,00Fees");
-    }
+public class Field71BTest {
 
     @Test
     public void testGetters() {
@@ -104,5 +98,6 @@ public class Field71BTest extends AbstractFieldTest {
                 "ABCD\nABCD\nA//B",
                 "ABCD\nABCD\nAB:CD",
                 "ABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("71B", "/ACGH/B/EUR1,00Fees");
     }
 }

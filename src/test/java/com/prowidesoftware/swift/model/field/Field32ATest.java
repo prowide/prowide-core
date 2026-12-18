@@ -21,13 +21,7 @@ import java.math.BigDecimal;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 
-public class Field32ATest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("32A", "010203USD123", "081001USD30625,00");
-    }
+public class Field32ATest {
 
     @Test
     public void testParse32A() {
@@ -111,5 +105,6 @@ public class Field32ATest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("32A", "260131USD1234,5");
+        FieldRoundTripAssert.assertRoundTrip("32A", "010203USD123", "081001USD30625,00");
     }
 }

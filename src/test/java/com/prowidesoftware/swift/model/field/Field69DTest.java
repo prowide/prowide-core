@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 
-public class Field69DTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("69D", ":ABC//20111224131415/DEF", ":PRIC//20210326091730/ONGO");
-    }
+public class Field69DTest {
 
     @Test
     public void testParse69D() {
@@ -106,5 +100,6 @@ public class Field69DTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("69D", ":AB12//20260131123045/AB12");
+        FieldRoundTripAssert.assertRoundTrip("69D", ":ABC//20111224131415/DEF", ":PRIC//20210326091730/ONGO");
     }
 }

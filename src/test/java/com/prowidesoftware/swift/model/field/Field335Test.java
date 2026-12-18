@@ -21,7 +21,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.Test;
 
-public class Field335Test extends AbstractFieldTest {
+public class Field335Test {
 
     /**
      * <report-line>
@@ -38,12 +38,6 @@ public class Field335Test extends AbstractFieldTest {
     private static final String EXAMPLE1_FIELD_335 = "1522010605VNDZBET2AXXX0018000377999BANKBEBBXXXX";
 
     private static final String EXAMPLE2_FIELD_335 = "1800010606BANKBEBBAXXX0008222211100DEUTDEFFXXXX1802";
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("335", EXAMPLE1_FIELD_335, EXAMPLE2_FIELD_335);
-    }
 
     @Test
     public void testParse281() {
@@ -128,5 +122,6 @@ public class Field335Test extends AbstractFieldTest {
                 "335",
                 "1230260131AAAADEFFAXXX1234123456103AAAADEFFAXXX1230",
                 "1230260131AAAADEFFAXXX1234123456103AAAADEFFAXXX");
+        FieldRoundTripAssert.assertRoundTrip("335", EXAMPLE1_FIELD_335, EXAMPLE2_FIELD_335);
     }
 }

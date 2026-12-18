@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class Field32BTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("32B", "USD123");
-    }
+public class Field32BTest {
 
     @Test
     public void testField32B() {
@@ -60,5 +54,6 @@ public class Field32BTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("32B", "USD1234,5");
+        FieldRoundTripAssert.assertRoundTrip("32B", "USD123");
     }
 }

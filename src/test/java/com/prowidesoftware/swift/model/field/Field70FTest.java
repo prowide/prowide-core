@@ -19,16 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field70FTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "70F",
-                ":ADTX//----REPURCHASE OFFER----\n.\nFTT/N: PURCHASED SHARES WILL BE\nDESTROYED",
-                ":ABCD//SIMPLE FOO NARRATIVE WITHOUT ANY CODEWORD");
-    }
+public class Field70FTest {
 
     @Test
     public void testField70FString() {
@@ -108,5 +99,9 @@ public class Field70FTest extends AbstractFieldTest {
                 ":AB12//A//B",
                 ":AB12//AB:CD",
                 ":AB12//A/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip(
+                "70F",
+                ":ADTX//----REPURCHASE OFFER----\n.\nFTT/N: PURCHASED SHARES WILL BE\nDESTROYED",
+                ":ABCD//SIMPLE FOO NARRATIVE WITHOUT ANY CODEWORD");
     }
 }

@@ -19,13 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field60FTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("60F", "D121212USD1234,56", "121212USD1234,56");
-    }
+public class Field60FTest {
 
     @Test
     public void testSetCurrency() {
@@ -60,5 +54,6 @@ public class Field60FTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("60F", "D260131ABC1234,5");
+        FieldRoundTripAssert.assertRoundTrip("60F", "D121212USD1234,56", "121212USD1234,56");
     }
 }

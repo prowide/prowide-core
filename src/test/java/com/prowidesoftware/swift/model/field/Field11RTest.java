@@ -22,13 +22,7 @@ import java.util.Calendar;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-public class Field11RTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("11R", "100\n091019", "100\n091019\n1234123456");
-    }
+public class Field11RTest {
 
     @Test
     public void testSerialization2() {
@@ -157,5 +151,6 @@ public class Field11RTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("11R", "103\n260131\n1234123456", "103\n260131");
+        FieldRoundTripAssert.assertRoundTrip("11R", "100\n091019", "100\n091019\n1234123456");
     }
 }

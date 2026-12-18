@@ -21,18 +21,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class Field41DTest extends AbstractFieldTest {
+public class Field41DTest {
     Field41D f = null;
 
     @BeforeEach
     public void setup() {
         f = null;
-    }
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("41D", "ANY BANK\r\nBY NEGOTIATION", "A\r\nB\r\nC\r\nD\r\nE");
     }
 
     @Test
@@ -151,5 +145,6 @@ public class Field41DTest extends AbstractFieldTest {
                 "ABCD\nABCD\nABCD\nA//B",
                 "ABCD\nABCD\nABCD\nAB:CD",
                 "ABCD\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("41D", "ANY BANK\r\nBY NEGOTIATION", "A\r\nB\r\nC\r\nD\r\nE");
     }
 }

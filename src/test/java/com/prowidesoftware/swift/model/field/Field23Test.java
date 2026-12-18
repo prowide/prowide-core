@@ -23,13 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-public class Field23Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("23", "abcd/efgh/ijk/USD//aaa");
-    }
+public class Field23Test {
 
     @Test
     public void testParse23() {
@@ -211,11 +205,6 @@ public class Field23Test extends AbstractFieldTest {
     }
 
     @Test
-    void testSerialization_referenceValues() {
-        testSerializationImpl("23", "LC26-BRN/00001", "GT81-BRN/00999", "A/B/C", "BUY/CALL/A/USD");
-    }
-
-    @Test
     void testBuildFromComponents_optionIndicator() {
         // MT305 / MT601 usage, must not change
         Field23 f = new Field23()
@@ -256,5 +245,6 @@ public class Field23Test extends AbstractFieldTest {
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip(
                 "23", "LC26-BRN/00001", "BUY/CALL/A/USD", "SELL/PUT/E/EUR", "A/B/C/D/E", "A//B", "/A");
+        FieldRoundTripAssert.assertRoundTrip("23", "abcd/efgh/ijk/USD//aaa", "GT81-BRN/00999", "A/B/C");
     }
 }

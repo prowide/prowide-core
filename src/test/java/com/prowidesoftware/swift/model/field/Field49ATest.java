@@ -20,18 +20,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class Field49ATest extends AbstractFieldTest {
+public class Field49ATest {
     Field49A f = null;
 
     @BeforeEach
     public void setup() {
         f = null;
-    }
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("49A", "123", "123\nFOO", "123\nFOO\nBAR");
     }
 
     @Test
@@ -67,5 +61,6 @@ public class Field49ATest extends AbstractFieldTest {
                 "AB12\nABCD\nA//B",
                 "AB12\nABCD\nAB:CD",
                 "AB12\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("49A", "123", "123\nFOO", "123\nFOO\nBAR");
     }
 }

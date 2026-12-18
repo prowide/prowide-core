@@ -33,12 +33,12 @@ final class FieldRoundTripAssert {
      * Asserts the round trip for every value; all mismatches are reported together.
      *
      * @param name   the field name, for example "95Q"
-     * @param values field values, with "\n" as line separator (converted to the SWIFT CRLF before parsing)
+     * @param values field values, with "\n" or "\r\n" as line separator (converted to the SWIFT CRLF before parsing)
      */
     static void assertRoundTrip(final String name, final String... values) {
         final List<String> problems = new ArrayList<>();
         for (final String v : values) {
-            final String value = v.replace("\n", "\r\n");
+            final String value = v.replace("\r\n", "\n").replace("\n", "\r\n");
             check(problems, "Tag", value, () -> Field.getField(new Tag(name, value)));
             check(problems, "String", value, () -> Field.getField(name, value));
         }

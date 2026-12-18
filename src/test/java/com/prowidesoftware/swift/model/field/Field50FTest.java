@@ -21,22 +21,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import com.prowidesoftware.swift.model.Tag;
 import org.junit.jupiter.api.Test;
 
-public class Field50FTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "50F",
-                "FFF\nA/B\nC/D\nE/F",
-                "AAAA/BB/CCCCCCCC/DD1234567\n" + "1/JOHN SMITH\n" + "2/HIGH STREET 6, APT 6C\n" + "3/BE/BRUSSELS",
-                "/123456\n1/JOHN SMITH",
-                "CODE/AR\n1/JOHN SMITH",
-                "/12345678\n" + "1/SMITH JOHN\n" + "2/299, PARK AVENUE\n" + "3/US/NEW YORK, NY 10017",
-                "/BE30001216371411\n" + "1/PHILIPS MARK\n" + "4/19720830\n" + "5/BE/BRUSSELS",
-                "DRLC/BE/BRUSSELS/NB0949042\n" + "1/DUPONT JACQUES\n" + "2/HIGH STREET 6, APT 6C\n" + "3/BE/BRUSSELS",
-                "NIDN/DE/121231234342\n" + "1/MANN GEORG\n" + "6/DE/ABC BANK/1234578293");
-    }
+public class Field50FTest {
 
     /**
      * 50F:
@@ -325,5 +310,15 @@ public class Field50FTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("50F", "/12345\n1/NAME/WITH/SLASH\n2/ADDR/\n3/DE/CITY");
+        FieldRoundTripAssert.assertRoundTrip(
+                "50F",
+                "FFF\nA/B\nC/D\nE/F",
+                "AAAA/BB/CCCCCCCC/DD1234567\n" + "1/JOHN SMITH\n" + "2/HIGH STREET 6, APT 6C\n" + "3/BE/BRUSSELS",
+                "/123456\n1/JOHN SMITH",
+                "CODE/AR\n1/JOHN SMITH",
+                "/12345678\n" + "1/SMITH JOHN\n" + "2/299, PARK AVENUE\n" + "3/US/NEW YORK, NY 10017",
+                "/BE30001216371411\n" + "1/PHILIPS MARK\n" + "4/19720830\n" + "5/BE/BRUSSELS",
+                "DRLC/BE/BRUSSELS/NB0949042\n" + "1/DUPONT JACQUES\n" + "2/HIGH STREET 6, APT 6C\n" + "3/BE/BRUSSELS",
+                "NIDN/DE/121231234342\n" + "1/MANN GEORG\n" + "6/DE/ABC BANK/1234578293");
     }
 }

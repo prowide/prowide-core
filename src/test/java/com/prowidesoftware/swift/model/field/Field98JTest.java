@@ -20,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field98JTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("98J", ":FOO//121212121111/ABCDUSAAXXX");
-    }
+public class Field98JTest {
 
     @Test
     public void testField98JString() {
@@ -84,5 +78,6 @@ public class Field98JTest extends AbstractFieldTest {
     @Test
     void testRoundTrip() {
         FieldRoundTripAssert.assertRoundTrip("98J", ":AB12//20260131123045/AAAADEFFXXX");
+        FieldRoundTripAssert.assertRoundTrip("98J", ":FOO//121212121111/ABCDUSAAXXX");
     }
 }
