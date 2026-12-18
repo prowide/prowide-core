@@ -20,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-public class Field64Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("64", "090822EUR1234,56", "D090822EUR1234,56");
-    }
+public class Field64Test {
 
     @Test
     public void testField64String() {
@@ -49,5 +43,11 @@ public class Field64Test extends AbstractFieldTest {
         assertEquals("090822", f.getComponent2());
         assertEquals("EUR", f.getComponent3());
         assertEquals("1234,56", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("64", "D260131ABC1234,5");
+        FieldRoundTripAssert.assertRoundTrip("64", "090822EUR1234,56", "D090822EUR1234,56");
     }
 }

@@ -22,7 +22,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.Test;
 
-public class Field133Test extends AbstractFieldTest {
+public class Field133Test {
 
     /**
      * <original-broadcast-number>
@@ -51,12 +51,6 @@ public class Field133Test extends AbstractFieldTest {
     private static final String EXAMPLE2_FIELD_133 = "SAAUNZ2101";
     private static final String EXAMPLE3_FIELD_133 = "BJBDHQ1506";
     private static final String EXAMPLE4_FIELD_133 = "SCCXHK9999";
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("133", EXAMPLE1_FIELD_133, EXAMPLE2_FIELD_133, EXAMPLE3_FIELD_133, EXAMPLE4_FIELD_133);
-    }
 
     @Test
     public void testParse() {
@@ -135,5 +129,13 @@ public class Field133Test extends AbstractFieldTest {
         String v = EXAMPLE4_FIELD_133;
         f = new Field133(v);
         assertEquals(Strings.CS.replace(v, "\n", FINWriterVisitor.SWIFT_EOL), f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "133", "AABCDE1234", "AAB/DE1234", "A/ABDE1234", "AA//DE1234", "AAB:DE1234", "AA/BDE1234");
+        FieldRoundTripAssert.assertRoundTrip(
+                "133", EXAMPLE1_FIELD_133, EXAMPLE2_FIELD_133, EXAMPLE3_FIELD_133, EXAMPLE4_FIELD_133);
     }
 }

@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class Field19Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("19", "12345,");
-    }
+public class Field19Test {
 
     @Test
     public void testParse19() {
@@ -45,5 +39,11 @@ public class Field19Test extends AbstractFieldTest {
         f = new Field19("12345,");
         assertNotNull(f, "Parse of correct field failed");
         assertEquals(new BigDecimal("12345"), f.getComponent1AsBigDecimal());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("19", "1234,5");
+        FieldRoundTripAssert.assertRoundTrip("19", "12345,");
     }
 }

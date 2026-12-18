@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class Field90LTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("90L", ":MAXP//235,06", ":OFFR//N3,");
-    }
+public class Field90LTest {
 
     @Test
     public void testField90LString() {
@@ -75,5 +69,11 @@ public class Field90LTest extends AbstractFieldTest {
         assertEquals("N", f.getSign());
         assertEquals("3,", f.getIndexPoints());
         assertEquals(new BigDecimal("3"), f.getIndexPointsAsBigDecimal());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("90L", ":AB12//N1234,5", ":AB12//1234,5");
+        FieldRoundTripAssert.assertRoundTrip("90L", ":MAXP//235,06", ":OFFR//N3,");
     }
 }

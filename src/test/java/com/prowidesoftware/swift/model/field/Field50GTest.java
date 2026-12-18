@@ -19,18 +19,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field50GTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("50G", "/0000001111000000\r\nBNPPARIBAS");
-    }
+public class Field50GTest {
 
     @Test
     public void testGetValue() {
         Field50G f = new Field50G("/0000001111000000\r\nBNPPARIBAS");
         assertEquals(f.getComponent1(), "0000001111000000");
         assertEquals(f.getComponent2(), "BNPPARIBAS");
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "50G",
+                "/ABCD\nAAAADEFFXXX",
+                "/AB/CD\nAAAADEFFXXX",
+                "//ABC\nAAAADEFFXXX",
+                "/ABC/\nAAAADEFFXXX",
+                "/A//B\nAAAADEFFXXX",
+                "/AB:CD\nAAAADEFFXXX",
+                "/A/B/C/D/E\nAAAADEFFXXX");
+        FieldRoundTripAssert.assertRoundTrip("50G", "/0000001111000000\r\nBNPPARIBAS");
     }
 }

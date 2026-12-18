@@ -19,13 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field38GTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("38G", "11A/22b");
-    }
+public class Field38GTest {
 
     @Test
     public void test() {
@@ -36,5 +30,11 @@ public class Field38GTest extends AbstractFieldTest {
         assertEquals("22", f.getComponent3());
         assertEquals(22, f.getComponent3AsLong());
         assertEquals("b", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("38G", "12A/12A");
+        FieldRoundTripAssert.assertRoundTrip("38G", "11A/22b");
     }
 }

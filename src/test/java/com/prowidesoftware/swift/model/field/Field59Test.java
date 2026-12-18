@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.junit.jupiter.api.Test;
 
-public class Field59Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("59", "/acc\nbbb\nccc\nddd\neee");
-    }
+public class Field59Test {
 
     @Test
     public void testGetValue() {
@@ -110,5 +104,44 @@ public class Field59Test extends AbstractFieldTest {
     @Test
     public void testMultilineApiGetLine1Null() {
         assertNull(new Field59((String) null).getLine(1));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "59",
+                "/ABCD\nABCD\nABCD\nABCD",
+                "ABCD",
+                "/AB/CD\nABCD\nABCD\nABCD",
+                "AB/CD",
+                "//ABC\nABCD\nABCD\nABCD",
+                "/ABC",
+                "/ABC/\nABCD\nABCD\nABCD",
+                "ABC/",
+                "/A//B\nABCD\nABCD\nABCD",
+                "A//B",
+                "/AB:CD\nABCD\nABCD\nABCD",
+                "AB:CD",
+                "/A/B/C/D/E\nABCD\nABCD\nABCD",
+                "A/B/C/D/E",
+                "/ABCD\nAB/CD\nABCD\nABCD",
+                "/ABCD\n/ABC\nABCD\nABCD",
+                "/ABCD\nABC/\nABCD\nABCD",
+                "/ABCD\nA//B\nABCD\nABCD",
+                "/ABCD\nAB:CD\nABCD\nABCD",
+                "/ABCD\nA/B/C/D/E\nABCD\nABCD",
+                "/ABCD\nABCD\nAB/CD\nABCD",
+                "/ABCD\nABCD\n/ABC\nABCD",
+                "/ABCD\nABCD\nABC/\nABCD",
+                "/ABCD\nABCD\nA//B\nABCD",
+                "/ABCD\nABCD\nAB:CD\nABCD",
+                "/ABCD\nABCD\nA/B/C/D/E\nABCD",
+                "/ABCD\nABCD\nABCD\nAB/CD",
+                "/ABCD\nABCD\nABCD\n/ABC",
+                "/ABCD\nABCD\nABCD\nABC/",
+                "/ABCD\nABCD\nABCD\nA//B",
+                "/ABCD\nABCD\nABCD\nAB:CD",
+                "/ABCD\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("59", "/acc\nbbb\nccc\nddd\neee");
     }
 }

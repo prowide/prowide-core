@@ -89,7 +89,7 @@ public abstract class OptionQPartyField extends Field {
         List<String> lines = SwiftParseUtils.getLines(value);
         if (!lines.isEmpty()) {
             setComponent(1, SwiftParseUtils.getTokenFirst(lines.get(0), ":", "//"));
-            setComponent(2, SwiftParseUtils.getTokenSecond(lines.get(0), "//"));
+            setComponent(2, SwiftParseUtils.getTokenSecondLast(lines.get(0), "//"));
         }
         SwiftParseUtils.setComponentsFromLines(this, 3, null, 1, lines);
     }

@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-public class Field70ETest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("70E", ":2134//goobar", "://goobar");
-    }
+public class Field70ETest {
 
     @Test
     public void testField70EString() {
@@ -135,5 +129,38 @@ public class Field70ETest extends AbstractFieldTest {
 
         f.setComponent1(null);
         assertEquals("FOO\r\n BAR", StringUtils.substringAfter(f.getValue(), "://"));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "70E",
+                ":AB12//ABCD\nABCD\nABCD",
+                ":AB12//ABCD",
+                ":AB12//AB/CD\nABCD\nABCD",
+                ":AB12//AB/CD",
+                ":AB12///ABC\nABCD\nABCD",
+                ":AB12///ABC",
+                ":AB12//ABC/\nABCD\nABCD",
+                ":AB12//ABC/",
+                ":AB12//A//B\nABCD\nABCD",
+                ":AB12//A//B",
+                ":AB12//AB:CD\nABCD\nABCD",
+                ":AB12//AB:CD",
+                ":AB12//A/B/C/D/E\nABCD\nABCD",
+                ":AB12//A/B/C/D/E",
+                ":AB12//ABCD\nAB/CD\nABCD",
+                ":AB12//ABCD\n/ABC\nABCD",
+                ":AB12//ABCD\nABC/\nABCD",
+                ":AB12//ABCD\nA//B\nABCD",
+                ":AB12//ABCD\nAB:CD\nABCD",
+                ":AB12//ABCD\nA/B/C/D/E\nABCD",
+                ":AB12//ABCD\nABCD\nAB/CD",
+                ":AB12//ABCD\nABCD\n/ABC",
+                ":AB12//ABCD\nABCD\nABC/",
+                ":AB12//ABCD\nABCD\nA//B",
+                ":AB12//ABCD\nABCD\nAB:CD",
+                ":AB12//ABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("70E", ":2134//goobar", "://goobar");
     }
 }

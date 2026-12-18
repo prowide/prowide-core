@@ -21,20 +21,7 @@ import java.math.BigDecimal;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 
-public class Field61Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "61",
-                "081027C858,28NOPT12716219\n1524/6006/TESORO NACIONAL",
-                "1001060106D341,34N422NONREF\r\nFURTHER REFERENCE",
-                "090227C291553,62NAYG13391140\n1524/6009/TRASPASO AUTOMATICO AL",
-                "020626D120000,NCOLABCD//12345",
-                "1512290201EDZ0000000002,2222FBNKNONREF",
-                "170717D203336,94NTRFR016341554//2395200  \n01P");
-    }
+public class Field61Test {
 
     @Test
     public void testParse61_01() {
@@ -231,5 +218,22 @@ public class Field61Test extends AbstractFieldTest {
         assertEquals("R016341554", f.getComponent8());
         assertEquals("2395200  ", f.getComponent9());
         assertEquals("01P", f.getComponent10());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "61",
+                "260131C1234,5NTRFNONREF",
+                "2601310131D1234,5NMSCREF//BANKREF",
+                "2601310131RD1234,5S103REF//BANKREF\nSUPPLEMENTARY/DETAILS");
+        FieldRoundTripAssert.assertRoundTrip(
+                "61",
+                "081027C858,28NOPT12716219\n1524/6006/TESORO NACIONAL",
+                "1001060106D341,34N422NONREF\r\nFURTHER REFERENCE",
+                "090227C291553,62NAYG13391140\n1524/6009/TRASPASO AUTOMATICO AL",
+                "020626D120000,NCOLABCD//12345",
+                "1512290201EDZ0000000002,2222FBNKNONREF",
+                "170717D203336,94NTRFR016341554//2395200  \n01P");
     }
 }

@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 
-public class Field69FTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("69F", ":ABC//DEF/20111224131415");
-    }
+public class Field69FTest {
 
     @Test
     public void testParse69F() {
@@ -80,5 +74,11 @@ public class Field69FTest extends AbstractFieldTest {
         assertEquals(1, f.getComponent4AsCalendar().get(Calendar.HOUR));
         assertEquals(14, f.getComponent4AsCalendar().get(Calendar.MINUTE));
         assertEquals(15, f.getComponent4AsCalendar().get(Calendar.SECOND));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("69F", ":AB12//AB12/20260131123045");
+        FieldRoundTripAssert.assertRoundTrip("69F", ":ABC//DEF/20111224131415");
     }
 }

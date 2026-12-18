@@ -20,19 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field53ATest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "53A",
-                "/00010001380002000114",
-                "/00010001/3800-02000114",
-                "/C/1234/56",
-                "/D/123\nABCDAEAD",
-                "ABCDAEAD");
-    }
+public class Field53ATest {
 
     @Test
     public void test53A() {
@@ -140,5 +128,26 @@ public class Field53ATest extends AbstractFieldTest {
         assertEquals("00010001380002000114", f.getAccount());
         assertNull(f.getDCMark());
         assertNull(f.getIdentifierCode());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "53A",
+                "/D/ABCD\nAAAADEFFXXX",
+                "AAAADEFFXXX",
+                "/D/AB/CD\nAAAADEFFXXX",
+                "/D//ABC\nAAAADEFFXXX",
+                "/D/ABC/\nAAAADEFFXXX",
+                "/D/A//B\nAAAADEFFXXX",
+                "/D/AB:CD\nAAAADEFFXXX",
+                "/D/A/B/C/D/E\nAAAADEFFXXX");
+        FieldRoundTripAssert.assertRoundTrip(
+                "53A",
+                "/00010001380002000114",
+                "/00010001/3800-02000114",
+                "/C/1234/56",
+                "/D/123\nABCDAEAD",
+                "ABCDAEAD");
     }
 }

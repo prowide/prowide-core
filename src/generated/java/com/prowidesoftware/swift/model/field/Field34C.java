@@ -193,7 +193,8 @@ public class Field34C extends Field implements Serializable, MonetaryAmountConta
                 setComponent3(prefix);
             }
         }
-        setComponent4(SwiftParseUtils.getNumericSuffix(value));
+        // the amount is taken after the code, which may contain digits
+        setComponent4(SwiftParseUtils.getNumericSuffix(toparse));
     }
 
     /**

@@ -20,18 +20,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class Field44JTest extends AbstractFieldTest {
+public class Field44JTest {
     Field44J f = null;
 
     @BeforeEach
     public void setup() {
         f = null;
-    }
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("44J", "US/FOOBAR\r\n/HELLO WORLD");
     }
 
     @Test
@@ -102,5 +96,26 @@ public class Field44JTest extends AbstractFieldTest {
     public void testGetValue3() {
         f = new Field44J("NL");
         assertEquals("NL", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "44J",
+                "DE/ABCD\n/ABCD",
+                "DE",
+                "DE/AB/CD\n/ABCD",
+                "DE//ABC\n/ABCD",
+                "DE/ABC/\n/ABCD",
+                "DE/A//B\n/ABCD",
+                "DE/AB:CD\n/ABCD",
+                "DE/A/B/C/D/E\n/ABCD",
+                "DE/ABCD\n/AB/CD",
+                "DE/ABCD\n//ABC",
+                "DE/ABCD\n/ABC/",
+                "DE/ABCD\n/A//B",
+                "DE/ABCD\n/AB:CD",
+                "DE/ABCD\n/A/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("44J", "US/FOOBAR\r\n/HELLO WORLD");
     }
 }

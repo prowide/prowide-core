@@ -28,13 +28,7 @@ import org.junit.jupiter.api.Test;
  *
  * @since 10.2.0
  */
-public class Field95DTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("95D", ":PSET//DLI456788", ":ISSU//ABCD12345");
-    }
+public class Field95DTest {
 
     @Test
     public void testParser() {
@@ -122,5 +116,19 @@ public class Field95DTest extends AbstractFieldTest {
         assertEquals(original.getValue(), copy.getValue());
         assertEquals(original.getQualifier(), copy.getQualifier());
         assertEquals(original.getDigitalLedgerIdentifier(), copy.getDigitalLedgerIdentifier());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "95D",
+                ":AB12//ABCDXXXXX",
+                ":AB12//AB/CDXXXX",
+                ":AB12///ABCXXXXX",
+                ":AB12//ABC/XXXXX",
+                ":AB12//A//BXXXXX",
+                ":AB12//AB:CDXXXX",
+                ":AB12//A/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("95D", ":PSET//DLI456788", ":ISSU//ABCD12345");
     }
 }

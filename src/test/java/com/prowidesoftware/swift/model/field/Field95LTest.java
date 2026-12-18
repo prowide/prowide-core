@@ -20,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
 
-public class Field95LTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("95L", ":ISSU//300300E1007142000089", ":ISSU//12345678AAAAAAAA99");
-    }
+public class Field95LTest {
 
     @Test
     public void testParser1() {
@@ -78,5 +72,11 @@ public class Field95LTest extends AbstractFieldTest {
         f.setLegalEntityIdentifier("ABCD1234");
         assertEquals("ABCD1234", f.getComponent2());
         assertNull(f.getComponent3());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("95L", ":AB12//AB12CD34EFAB12CD3412");
+        FieldRoundTripAssert.assertRoundTrip("95L", ":ISSU//300300E1007142000089", ":ISSU//12345678AAAAAAAA99");
     }
 }

@@ -22,13 +22,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.Test;
 
-public class Field35BTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("35B", "ISIN HELLO\nAAAA\nBBBB\nCCCC", "AAAA\nBBBB\nCCCC\nDDDD");
-    }
+public class Field35BTest {
 
     @Test
     public void testParse() {
@@ -98,5 +92,31 @@ public class Field35BTest extends AbstractFieldTest {
         String v = "AAAA\nBBBB\nCCCC\nDDDD";
         f = new Field35B(v);
         assertEquals(Strings.CS.replace(v, "\n", FINWriterVisitor.SWIFT_EOL), f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "35B",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\nAB/CD\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\n/ABC\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\nABC/\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\nA//B\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\nAB:CD\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\nA/B/C/D/E\nABCD\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\nAB/CD\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\n/ABC\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\nABC/\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\nA//B\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\nAB:CD\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\nA/B/C/D/E\nABCD",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\nAB/CD",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\n/ABC",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\nABC/",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\nA//B",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\nAB:CD",
+                "ISIN AB12CD34EFAB\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("35B", "ISIN HELLO\nAAAA\nBBBB\nCCCC", "AAAA\nBBBB\nCCCC\nDDDD");
     }
 }

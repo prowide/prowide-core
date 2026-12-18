@@ -19,17 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field94ETest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "94E",
-                ":ISSU//foo bar",
-                ":ISSU//foo bar\nsecond line\nthird line",
-                ":ISSU//foo bar \n second line \n third line ");
-    }
+public class Field94ETest {
 
     @Test
     public void testParser1() {
@@ -49,5 +39,42 @@ public class Field94ETest extends AbstractFieldTest {
         assertEquals("second line", f.getComponent3());
         assertEquals(" third line", f.getComponent4());
         assertEquals("foo bar second line third line", f.getAddress());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "94E",
+                ":AB12//ABCD\nABCD\nABCD",
+                ":AB12//ABCD",
+                ":AB12//AB/CD\nABCD\nABCD",
+                ":AB12//AB/CD",
+                ":AB12///ABC\nABCD\nABCD",
+                ":AB12///ABC",
+                ":AB12//ABC/\nABCD\nABCD",
+                ":AB12//ABC/",
+                ":AB12//A//B\nABCD\nABCD",
+                ":AB12//A//B",
+                ":AB12//AB:CD\nABCD\nABCD",
+                ":AB12//AB:CD",
+                ":AB12//A/B/C/D/E\nABCD\nABCD",
+                ":AB12//A/B/C/D/E",
+                ":AB12//ABCD\nAB/CD\nABCD",
+                ":AB12//ABCD\n/ABC\nABCD",
+                ":AB12//ABCD\nABC/\nABCD",
+                ":AB12//ABCD\nA//B\nABCD",
+                ":AB12//ABCD\nAB:CD\nABCD",
+                ":AB12//ABCD\nA/B/C/D/E\nABCD",
+                ":AB12//ABCD\nABCD\nAB/CD",
+                ":AB12//ABCD\nABCD\n/ABC",
+                ":AB12//ABCD\nABCD\nABC/",
+                ":AB12//ABCD\nABCD\nA//B",
+                ":AB12//ABCD\nABCD\nAB:CD",
+                ":AB12//ABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip(
+                "94E",
+                ":ISSU//foo bar",
+                ":ISSU//foo bar\nsecond line\nthird line",
+                ":ISSU//foo bar \n second line \n third line ");
     }
 }

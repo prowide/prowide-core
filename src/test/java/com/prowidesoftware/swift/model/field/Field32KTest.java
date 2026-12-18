@@ -20,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field32KTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("32K", "D123AAAEUR1234,56", "123AAAEUR1234,56");
-    }
+public class Field32KTest {
 
     /**
      * cNS<CUR>N
@@ -81,5 +75,11 @@ public class Field32KTest extends AbstractFieldTest {
         assertEquals("AAA", f.getComponent3());
         assertEquals("EUR", f.getComponent4());
         assertEquals("1234,56", f.getComponent5());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("32K", "D123ABUSD1234,5");
+        FieldRoundTripAssert.assertRoundTrip("32K", "D123AAAEUR1234,56", "123AAAEUR1234,56");
     }
 }

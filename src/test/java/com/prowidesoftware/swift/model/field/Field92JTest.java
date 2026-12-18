@@ -21,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-public class Field92JTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("92J", ":DDDD/EEEEEEEE/FFFF/EUR1234,56/AAAA");
-    }
+public class Field92JTest {
 
     /**
      * ':'4!c'/'[8c]'/'4!c'/'<CUR><AMOUNT>15['/'4!c]
@@ -179,5 +173,11 @@ public class Field92JTest extends AbstractFieldTest {
         assertEquals("EUR", f.getComponent4());
         assertEquals("1234,56", f.getComponent5());
         assertEquals("AAAA", f.getComponent6());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("92J", ":AB12/AB1/AB12/USD1234,5/AB12", ":AB12//AB12/USD1234,5");
+        FieldRoundTripAssert.assertRoundTrip("92J", ":DDDD/EEEEEEEE/FFFF/EUR1234,56/AAAA");
     }
 }

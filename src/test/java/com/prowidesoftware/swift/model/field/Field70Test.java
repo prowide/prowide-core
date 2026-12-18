@@ -19,13 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class Field70Test extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("70", "a\nb\nc\nd");
-    }
+public class Field70Test {
 
     @Test
     public void testField70() {
@@ -48,5 +42,38 @@ public class Field70Test extends AbstractFieldTest {
         assertEquals("a", n.getUnstructuredFragments().get(0));
         assertEquals("b", n.getUnstructuredFragments().get(1));
         assertEquals("c", n.getUnstructuredFragments().get(2));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "70",
+                "ABCD\nABCD\nABCD",
+                "ABCD",
+                "AB/CD\nABCD\nABCD",
+                "AB/CD",
+                "/ABC\nABCD\nABCD",
+                "/ABC",
+                "ABC/\nABCD\nABCD",
+                "ABC/",
+                "A//B\nABCD\nABCD",
+                "A//B",
+                "AB:CD\nABCD\nABCD",
+                "AB:CD",
+                "A/B/C/D/E\nABCD\nABCD",
+                "A/B/C/D/E",
+                "ABCD\nAB/CD\nABCD",
+                "ABCD\n/ABC\nABCD",
+                "ABCD\nABC/\nABCD",
+                "ABCD\nA//B\nABCD",
+                "ABCD\nAB:CD\nABCD",
+                "ABCD\nA/B/C/D/E\nABCD",
+                "ABCD\nABCD\nAB/CD",
+                "ABCD\nABCD\n/ABC",
+                "ABCD\nABCD\nABC/",
+                "ABCD\nABCD\nA//B",
+                "ABCD\nABCD\nAB:CD",
+                "ABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("70", "a\nb\nc\nd");
     }
 }
