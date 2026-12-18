@@ -820,5 +820,18 @@ public class Field23 extends Field implements Serializable, CurrencyContainer {
         return field;
     }
 
+	/**
+	 * Returns the field value as it is written, with its slash separators.
+	 * <p>Field 23 is a free text reference in most messages, which joining the components with a space would
+	 * alter; the option indicator of MT305 and MT601 is shown the same way, while the single components are
+	 * still available with {@link #getValueDisplay(int, Locale)}.
+	 *
+	 * @param locale not used, the components are not formatted
+	 * @return the field value
+	 */
+	@Override
+	public String getValueDisplay(Locale locale) {
+		return getValue();
+	}
 
 }

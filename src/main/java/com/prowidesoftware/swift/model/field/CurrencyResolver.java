@@ -15,6 +15,7 @@
  */
 package com.prowidesoftware.swift.model.field;
 
+import com.prowidesoftware.swift.utils.IsoUtils;
 import com.prowidesoftware.swift.utils.ResolverUtils;
 import com.prowidesoftware.swift.utils.SwiftFormatUtils;
 import java.util.Currency;
@@ -27,23 +28,38 @@ public class CurrencyResolver {
     /**
      * Returns the list of Currency values (as String) given an MT Field
      *
-     * If you want a list of <code>Currency</code>, use <code>currencies</code> instead
+     * If you want a list of <code>Currency</code>, use <code>currencies</code> instead.
+     * A currency component holding a value that is not a valid ISO 4217 code is skipped; this happens when the same
+     * field has another format in some messages, such as field 23 as a free text reference in category 7.
+     *
      * @param f the field
      * @return the list of currencies
      * @see #currencies(Field)
+     * @see IsoUtils#isValidISOCurrency(String)
      */
     public static List<String> currencyStrings(final Field f) {
 
         // sanity check
         Objects.requireNonNull(f);
 
-        return ResolverUtils.findWantedType(f.typesPattern(), 'C', f.getComponents());
+        return ResolverUtils.findWantedType(f.typesPattern(), 'C', f.getComponents()).stream()
+                .filter(CurrencyResolver::isAbsentOrValid)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * An absent component is kept, as before; a present one must be a valid ISO 4217 currency code.
+     */
+    private static boolean isAbsentOrValid(final String code) {
+        return code == null || IsoUtils.getInstance().isValidISOCurrency(code);
     }
 
     /**
      * Returns the list of Currency values (as Currency) given an MT Field.
      *
-     * If you want a list of currency strings, use <code>currencyStrings</code> instead
+     * If you want a list of currency strings, use <code>currencyStrings</code> instead.
+     * A currency component holding a value that is not a valid ISO 4217 code is skipped instead of failing.
+     *
      * @param f the field
      * @return the list of currencies
      * @see #currencyStrings(Field)
@@ -53,11 +69,8 @@ public class CurrencyResolver {
         // sanity check
         Objects.requireNonNull(f);
 
-        // find all the non-null AMOUNT components
-        List<String> values = ResolverUtils.findWantedType(f.typesPattern(), 'C', f.getComponents());
-
-        // prepare the result and convert all that match
-        return values.stream().map(SwiftFormatUtils::getCurrency).collect(Collectors.toList());
+        // currency components, without the values that are not ISO currency codes
+        return currencyStrings(f).stream().map(SwiftFormatUtils::getCurrency).collect(Collectors.toList());
     }
 
     /**
