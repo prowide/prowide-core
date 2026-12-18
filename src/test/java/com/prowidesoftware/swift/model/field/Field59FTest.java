@@ -72,4 +72,9 @@ public class Field59FTest extends AbstractFieldTest {
         assertEquals("3", f.getComponent8());
         assertEquals("DZ/1000", f.getComponent9());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("59F", "/12345\n1/NAME/WITH/SLASH\n2/ADDR/\n3/DE/CITY");
+    }
 }

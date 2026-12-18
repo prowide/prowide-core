@@ -232,4 +232,13 @@ public class Field61Test extends AbstractFieldTest {
         assertEquals("2395200  ", f.getComponent9());
         assertEquals("01P", f.getComponent10());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "61",
+                "260131C1234,5NTRFNONREF",
+                "2601310131D1234,5NMSCREF//BANKREF",
+                "2601310131RD1234,5S103REF//BANKREF\nSUPPLEMENTARY/DETAILS");
+    }
 }

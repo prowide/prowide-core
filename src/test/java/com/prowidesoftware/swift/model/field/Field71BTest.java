@@ -73,4 +73,36 @@ public class Field71BTest extends AbstractFieldTest {
         structuredNarrative.setCurrency("EUR/");
         assertEquals("EUR/", structuredNarrative.getCurrency());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "71B",
+                "ABCD\nABCD\nABCD",
+                "ABCD",
+                "AB/CD\nABCD\nABCD",
+                "AB/CD",
+                "/ABC\nABCD\nABCD",
+                "/ABC",
+                "ABC/\nABCD\nABCD",
+                "ABC/",
+                "A//B\nABCD\nABCD",
+                "A//B",
+                "AB:CD\nABCD\nABCD",
+                "AB:CD",
+                "A/B/C/D/E\nABCD\nABCD",
+                "A/B/C/D/E",
+                "ABCD\nAB/CD\nABCD",
+                "ABCD\n/ABC\nABCD",
+                "ABCD\nABC/\nABCD",
+                "ABCD\nA//B\nABCD",
+                "ABCD\nAB:CD\nABCD",
+                "ABCD\nA/B/C/D/E\nABCD",
+                "ABCD\nABCD\nAB/CD",
+                "ABCD\nABCD\n/ABC",
+                "ABCD\nABCD\nABC/",
+                "ABCD\nABCD\nA//B",
+                "ABCD\nABCD\nAB:CD",
+                "ABCD\nABCD\nA/B/C/D/E");
+    }
 }

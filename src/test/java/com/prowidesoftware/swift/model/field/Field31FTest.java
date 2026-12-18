@@ -61,4 +61,18 @@ public class Field31FTest extends AbstractFieldTest {
         assertEquals("131228", f.getComponent2());
         assertEquals("OSAKA WEEKEND", f.getComponent3());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "31F",
+                "260131/260131//ABCD",
+                "260131",
+                "260131/260131//AB/CD",
+                "260131/260131///ABC",
+                "260131/260131//ABC/",
+                "260131/260131//A//B",
+                "260131/260131//AB:CD",
+                "260131/260131//A/B/C/D/E");
+    }
 }

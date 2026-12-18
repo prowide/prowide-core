@@ -82,4 +82,9 @@ public class Field32KTest extends AbstractFieldTest {
         assertEquals("EUR", f.getComponent4());
         assertEquals("1234,56", f.getComponent5());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("32K", "D123ABUSD1234,5");
+    }
 }

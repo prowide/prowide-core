@@ -80,4 +80,9 @@ public class Field36ETest extends AbstractFieldTest {
         assertEquals("c", f.getComponent3());
         assertEquals("123", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("36E", ":AB12//AB12/N1234,5", ":AB12//AB12/1234,5");
+    }
 }

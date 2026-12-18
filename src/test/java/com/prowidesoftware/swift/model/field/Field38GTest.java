@@ -37,4 +37,9 @@ public class Field38GTest extends AbstractFieldTest {
         assertEquals(22, f.getComponent3AsLong());
         assertEquals("b", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("38G", "12A/12A");
+    }
 }

@@ -62,4 +62,42 @@ public class Field50KTest extends AbstractFieldTest {
         assertEquals("ddd", f.getComponent4());
         assertEquals("eee", f.getComponent5());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "50K",
+                "/ABCD\nABCD\nABCD\nABCD",
+                "ABCD",
+                "/AB/CD\nABCD\nABCD\nABCD",
+                "AB/CD",
+                "//ABC\nABCD\nABCD\nABCD",
+                "/ABC",
+                "/ABC/\nABCD\nABCD\nABCD",
+                "ABC/",
+                "/A//B\nABCD\nABCD\nABCD",
+                "A//B",
+                "/AB:CD\nABCD\nABCD\nABCD",
+                "AB:CD",
+                "/A/B/C/D/E\nABCD\nABCD\nABCD",
+                "A/B/C/D/E",
+                "/ABCD\nAB/CD\nABCD\nABCD",
+                "/ABCD\n/ABC\nABCD\nABCD",
+                "/ABCD\nABC/\nABCD\nABCD",
+                "/ABCD\nA//B\nABCD\nABCD",
+                "/ABCD\nAB:CD\nABCD\nABCD",
+                "/ABCD\nA/B/C/D/E\nABCD\nABCD",
+                "/ABCD\nABCD\nAB/CD\nABCD",
+                "/ABCD\nABCD\n/ABC\nABCD",
+                "/ABCD\nABCD\nABC/\nABCD",
+                "/ABCD\nABCD\nA//B\nABCD",
+                "/ABCD\nABCD\nAB:CD\nABCD",
+                "/ABCD\nABCD\nA/B/C/D/E\nABCD",
+                "/ABCD\nABCD\nABCD\nAB/CD",
+                "/ABCD\nABCD\nABCD\n/ABC",
+                "/ABCD\nABCD\nABCD\nABC/",
+                "/ABCD\nABCD\nABCD\nA//B",
+                "/ABCD\nABCD\nABCD\nAB:CD",
+                "/ABCD\nABCD\nABCD\nA/B/C/D/E");
+    }
 }

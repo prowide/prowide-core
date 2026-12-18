@@ -103,4 +103,24 @@ public class Field44JTest extends AbstractFieldTest {
         f = new Field44J("NL");
         assertEquals("NL", f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "44J",
+                "DE/ABCD\n/ABCD",
+                "DE",
+                "DE/AB/CD\n/ABCD",
+                "DE//ABC\n/ABCD",
+                "DE/ABC/\n/ABCD",
+                "DE/A//B\n/ABCD",
+                "DE/AB:CD\n/ABCD",
+                "DE/A/B/C/D/E\n/ABCD",
+                "DE/ABCD\n/AB/CD",
+                "DE/ABCD\n//ABC",
+                "DE/ABCD\n/ABC/",
+                "DE/ABCD\n/A//B",
+                "DE/ABCD\n/AB:CD",
+                "DE/ABCD\n/A/B/C/D/E");
+    }
 }

@@ -40,4 +40,9 @@ public class Field11STest extends AbstractFieldTest {
         String val = tag.getValue();
         assertFalse(StringUtils.isBlank(val));
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("11S", "103\n260131\n1234123456", "103\n260131");
+    }
 }

@@ -56,4 +56,9 @@ public class Field32BTest extends AbstractFieldTest {
         assertEquals("123,45", f.getComponent2());
         assertEquals(new BigDecimal("123.45"), f.getComponent2AsBigDecimal());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("32B", "USD1234,5");
+    }
 }

@@ -43,4 +43,24 @@ public class Field94DTest extends AbstractFieldTest {
         assertNull(f.getComponent2());
         assertEquals(f.getComponent3(), "C");
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "94D",
+                ":AB12//DE/ABCD",
+                ":AB12///ABCD",
+                ":AB12//DE/AB/CD",
+                ":AB12///AB/CD",
+                ":AB12//DE//ABC",
+                ":AB12////ABC",
+                ":AB12//DE/ABC/",
+                ":AB12///ABC/",
+                ":AB12//DE/A//B",
+                ":AB12///A//B",
+                ":AB12//DE/AB:CD",
+                ":AB12///AB:CD",
+                ":AB12//DE/A/B/C/D/E",
+                ":AB12///A/B/C/D/E");
+    }
 }

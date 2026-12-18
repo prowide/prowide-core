@@ -163,4 +163,9 @@ public class Field19ATest extends AbstractFieldTest {
         Object n = f.getComponentAs(4, Number.class);
         assertNotNull(n);
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("19A", ":AB12//NUSD1234,5", ":AB12//USD1234,5");
+    }
 }

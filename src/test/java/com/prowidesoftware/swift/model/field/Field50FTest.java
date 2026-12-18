@@ -321,4 +321,9 @@ public class Field50FTest extends AbstractFieldTest {
             System.out.println(SwiftParseUtils.getTokenSecondLast(line, "/"));
         });
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("50F", "/12345\n1/NAME/WITH/SLASH\n2/ADDR/\n3/DE/CITY");
+    }
 }

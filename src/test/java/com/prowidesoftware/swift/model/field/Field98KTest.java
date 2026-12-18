@@ -74,4 +74,17 @@ public class Field98KTest extends AbstractFieldTest {
         assertEquals("2222", f.getComponent4());
         assertEquals("text", f.getComponent5());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "98K",
+                ":AB12/AB1/20260131123045/ABCD",
+                ":AB12/AB1/20260131123045/AB/CD",
+                ":AB12/AB1/20260131123045//ABC",
+                ":AB12/AB1/20260131123045/ABC/",
+                ":AB12/AB1/20260131123045/A//B",
+                ":AB12/AB1/20260131123045/AB:CD",
+                ":AB12/AB1/20260131123045/A/B/C/D/E");
+    }
 }

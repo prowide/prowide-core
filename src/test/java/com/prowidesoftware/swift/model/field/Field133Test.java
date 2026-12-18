@@ -136,4 +136,10 @@ public class Field133Test extends AbstractFieldTest {
         f = new Field133(v);
         assertEquals(Strings.CS.replace(v, "\n", FINWriterVisitor.SWIFT_EOL), f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "133", "AABCDE1234", "AAB/DE1234", "A/ABDE1234", "AA//DE1234", "AAB:DE1234", "AA/BDE1234");
+    }
 }

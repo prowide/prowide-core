@@ -56,4 +56,9 @@ public class Field60FTest extends AbstractFieldTest {
     public void testSetDCMarkTag() {
         assertEquals("D", new Field60F().setDCMark("D").asTag().getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("60F", "D260131ABC1234,5");
+    }
 }

@@ -46,4 +46,9 @@ public class Field19Test extends AbstractFieldTest {
         assertNotNull(f, "Parse of correct field failed");
         assertEquals(new BigDecimal("12345"), f.getComponent1AsBigDecimal());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("19", "1234,5");
+    }
 }

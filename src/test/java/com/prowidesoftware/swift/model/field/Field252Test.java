@@ -42,4 +42,12 @@ public class Field252Test extends AbstractFieldTest {
         assertEquals("1111", f.getComponent3());
         assertEquals("2222", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "252",
+                "260131AAAADEFFAXXX1234123456260131AAAADEFFAXXX123412345612301230",
+                "260131AAAADEFFAXXX1234123456260131AAAADEFFAXXX1234123456");
+    }
 }

@@ -123,4 +123,17 @@ public class Field95DTest extends AbstractFieldTest {
         assertEquals(original.getQualifier(), copy.getQualifier());
         assertEquals(original.getDigitalLedgerIdentifier(), copy.getDigitalLedgerIdentifier());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "95D",
+                ":AB12//ABCDXXXXX",
+                ":AB12//AB/CDXXXX",
+                ":AB12///ABCXXXXX",
+                ":AB12//ABC/XXXXX",
+                ":AB12//A//BXXXXX",
+                ":AB12//AB:CDXXXX",
+                ":AB12//A/B/C/D/E");
+    }
 }

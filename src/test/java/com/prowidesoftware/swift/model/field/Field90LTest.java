@@ -76,4 +76,9 @@ public class Field90LTest extends AbstractFieldTest {
         assertEquals("3,", f.getIndexPoints());
         assertEquals(new BigDecimal("3"), f.getIndexPointsAsBigDecimal());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("90L", ":AB12//N1234,5", ":AB12//1234,5");
+    }
 }

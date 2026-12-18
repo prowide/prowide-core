@@ -110,4 +110,9 @@ public class Field259Test extends AbstractFieldTest {
         Field259 f = new Field259(EXAMPLE1_FIELD_259);
         assertEquals(EXAMPLE1_FIELD_259, f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("259", "AAAADEFFAXXX1234126013112301230");
+    }
 }

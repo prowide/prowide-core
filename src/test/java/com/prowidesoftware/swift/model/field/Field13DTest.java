@@ -140,4 +140,9 @@ public class Field13DTest extends AbstractFieldTest {
         assertEquals("c", f.getComponent3());
         assertEquals("ddddx", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("13D", "2601311230+0100");
+    }
 }

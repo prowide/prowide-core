@@ -104,4 +104,9 @@ public class Field98DTest extends AbstractFieldTest {
         assertEquals("10", f.getComponent5());
         assertEquals("20150827121212/a10", f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("98D", "20260131123045,123/N123045", "20260131123045");
+    }
 }

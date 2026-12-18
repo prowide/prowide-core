@@ -44,4 +44,10 @@ public class Field57CTest extends AbstractFieldTest {
         Field57C f = new Field57C("/acc/bb");
         assertEquals("acc/bb", f.getComponent1());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "57C", "/ABCD", "/AB/CD", "//ABC", "/ABC/", "/A//B", "/AB:CD", "/A/B/C/D/E");
+    }
 }

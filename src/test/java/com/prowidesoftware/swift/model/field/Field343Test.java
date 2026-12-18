@@ -48,4 +48,9 @@ public class Field343Test extends AbstractFieldTest {
         assertEquals("202", f.getComponent2());
         assertEquals("103", f.getComponent3());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("343", "12345 12345 12345 12345");
+    }
 }

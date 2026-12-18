@@ -251,4 +251,18 @@ public class Field23Test extends AbstractFieldTest {
                         .getValue());
         assertEquals("", new Field23().setComponent1("").getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "23", "LC26-BRN/00001", "BUY/CALL/A/USD", "SELL/PUT/E/EUR", "A/B/C/D/E", "A//B", "/A");
+    }
+
+    @Test
+    void testGetValueDisplay() {
+        // the display keeps the separators, so an MT7xx reference shows as it is written
+        assertEquals("LC26-BRN/00001", new Field23("LC26-BRN/00001").getValueDisplay());
+        assertEquals("BUY/CALL/A/USD", new Field23("BUY/CALL/A/USD").getValueDisplay());
+        assertEquals("CALL", new Field23("BUY/CALL/A/USD").getValueDisplay(2, null));
+    }
 }

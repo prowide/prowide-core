@@ -50,4 +50,9 @@ public class Field64Test extends AbstractFieldTest {
         assertEquals("EUR", f.getComponent3());
         assertEquals("1234,56", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("64", "D260131ABC1234,5");
+    }
 }

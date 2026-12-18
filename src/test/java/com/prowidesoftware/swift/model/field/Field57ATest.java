@@ -44,4 +44,18 @@ public class Field57ATest extends AbstractFieldTest {
         f.setComponent3("FOOBARXX");
         assertEquals("/1234567890" + FINWriterVisitor.SWIFT_EOL + "FOOBARXX", f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "57A",
+                "/D/ABCD\nAAAADEFFXXX",
+                "AAAADEFFXXX",
+                "/D/AB/CD\nAAAADEFFXXX",
+                "/D//ABC\nAAAADEFFXXX",
+                "/D/ABC/\nAAAADEFFXXX",
+                "/D/A//B\nAAAADEFFXXX",
+                "/D/AB:CD\nAAAADEFFXXX",
+                "/D/A/B/C/D/E\nAAAADEFFXXX");
+    }
 }

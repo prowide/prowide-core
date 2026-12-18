@@ -121,4 +121,12 @@ public class Field335Test extends AbstractFieldTest {
         f = new Field335(v);
         assertEquals(Strings.CS.replace(v, "\n", FINWriterVisitor.SWIFT_EOL), f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "335",
+                "1230260131AAAADEFFAXXX1234123456103AAAADEFFAXXX1230",
+                "1230260131AAAADEFFAXXX1234123456103AAAADEFFAXXX");
+    }
 }

@@ -145,4 +145,9 @@ public class Field90JTest extends AbstractFieldTest {
         assertEquals("GGG", f.getComponent5());
         assertEquals("456", f.getComponent6());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("90J", ":AB12//AB12/USD1234,5/USD1234,5");
+    }
 }

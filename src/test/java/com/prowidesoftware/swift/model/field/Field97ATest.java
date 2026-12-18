@@ -85,4 +85,17 @@ public class Field97ATest extends AbstractFieldTest {
         assertEquals("abc", f.getComponent1());
         assertEquals("def//ggg", f.getComponent2());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "97A",
+                ":AB12//ABCD",
+                ":AB12//AB/CD",
+                ":AB12///ABC",
+                ":AB12//ABC/",
+                ":AB12//A//B",
+                ":AB12//AB:CD",
+                ":AB12//A/B/C/D/E");
+    }
 }

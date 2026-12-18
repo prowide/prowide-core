@@ -41,4 +41,18 @@ public class Field50ATest extends AbstractFieldTest {
         assertNull(f.getComponent1());
         assertEquals("bbb", f.getComponent2());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "50A",
+                "/ABCD\nAAAADEFFXXX",
+                "AAAADEFFXXX",
+                "/AB/CD\nAAAADEFFXXX",
+                "//ABC\nAAAADEFFXXX",
+                "/ABC/\nAAAADEFFXXX",
+                "/A//B\nAAAADEFFXXX",
+                "/AB:CD\nAAAADEFFXXX",
+                "/A/B/C/D/E\nAAAADEFFXXX");
+    }
 }

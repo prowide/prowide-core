@@ -84,4 +84,9 @@ public class Field14STest extends AbstractFieldTest {
         assertEquals("1000", f.getComponent3());
         assertEquals("USNY", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("14S", "ABC12/1230/AB12", "ABC12");
+    }
 }

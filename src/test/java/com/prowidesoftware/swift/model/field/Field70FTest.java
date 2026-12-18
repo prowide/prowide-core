@@ -96,4 +96,17 @@ public class Field70FTest extends AbstractFieldTest {
         assertEquals("ADTX", f.getComponent1());
         assertEquals(c2, f.getComponent2());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "70F",
+                ":AB12//ABCD",
+                ":AB12//AB/CD",
+                ":AB12///ABC",
+                ":AB12//ABC/",
+                ":AB12//A//B",
+                ":AB12//AB:CD",
+                ":AB12//A/B/C/D/E");
+    }
 }

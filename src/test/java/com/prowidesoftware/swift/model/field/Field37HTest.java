@@ -89,4 +89,9 @@ public class Field37HTest extends AbstractFieldTest {
         assertNull(f.getComponent2());
         assertEquals(new BigDecimal("9.75"), f.getComponentAs(3, Number.class));
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("37H", "DN1234,5", "D1234,5");
+    }
 }

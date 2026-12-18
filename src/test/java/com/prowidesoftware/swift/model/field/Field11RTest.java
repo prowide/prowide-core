@@ -153,4 +153,9 @@ public class Field11RTest extends AbstractFieldTest {
         assertEquals("6", f.getComponent4());
         assertEquals("103" + FINWriterVisitor.SWIFT_EOL + "151111" + FINWriterVisitor.SWIFT_EOL + "46", f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("11R", "103\n260131\n1234123456", "103\n260131");
+    }
 }

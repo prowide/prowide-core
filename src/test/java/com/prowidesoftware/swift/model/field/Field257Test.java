@@ -111,4 +111,9 @@ public class Field257Test extends AbstractFieldTest {
         f = new Field257(v);
         assertEquals(Strings.CS.replace(v, "\n", FINWriterVisitor.SWIFT_EOL), f.getValue());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("257", "AAAADEFFAXXX260131123012301234", "AAAADEFFAXXX26013112301230");
+    }
 }

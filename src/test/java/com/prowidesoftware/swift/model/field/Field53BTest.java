@@ -93,4 +93,23 @@ public class Field53BTest extends AbstractFieldTest {
         assertNull(f.getDCMark());
         assertNull(f.getComponent3());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "53B",
+                "/D/ABCD\nABCD",
+                "/D/AB/CD\nABCD",
+                "/D//ABC\nABCD",
+                "/D/ABC/\nABCD",
+                "/D/A//B\nABCD",
+                "/D/AB:CD\nABCD",
+                "/D/A/B/C/D/E\nABCD",
+                "/D/ABCD\nAB/CD",
+                "/D/ABCD\n/ABC",
+                "/D/ABCD\nABC/",
+                "/D/ABCD\nA//B",
+                "/D/ABCD\nAB:CD",
+                "/D/ABCD\nA/B/C/D/E");
+    }
 }

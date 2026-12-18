@@ -81,4 +81,9 @@ public class Field69FTest extends AbstractFieldTest {
         assertEquals(14, f.getComponent4AsCalendar().get(Calendar.MINUTE));
         assertEquals(15, f.getComponent4AsCalendar().get(Calendar.SECOND));
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("69F", ":AB12//AB12/20260131123045");
+    }
 }

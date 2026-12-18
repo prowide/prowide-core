@@ -61,4 +61,9 @@ public class Field77HTest extends AbstractFieldTest {
         assertEquals("20200310", f.getComponent2());
         assertEquals("2021", f.getComponent3());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("77H", "ABC/20260131//2026", "ABC");
+    }
 }

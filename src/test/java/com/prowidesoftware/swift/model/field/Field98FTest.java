@@ -113,4 +113,9 @@ public class Field98FTest extends AbstractFieldTest {
         assertEquals("ONGO", f.getComponent3());
         assertEquals("160000", f.getComponent4());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("98F", ":AB12/AB1/AB12123045", ":AB12//AB12123045");
+    }
 }

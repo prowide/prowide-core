@@ -37,4 +37,9 @@ public class Field45BTest {
         Narrative narrative = field.narrative();
         assertTrue(narrative.isEmpty());
     }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("45B", "AB/CD\n/ABC\nABC/");
+    }
 }
