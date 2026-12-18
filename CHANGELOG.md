@@ -1,6 +1,7 @@
 # Prowide Core - CHANGELOG
 
 #### 10.3.21 - SNAPSHOT
+  * Fix: (GH-361) field 23 values are kept as parsed, so a reference with a single slash such as `LC26-BRN/00001` in MT7xx no longer gets an extra trailing slash; a trailing slash is kept in the last component
   * Feat: `AbstractSwiftMessage` adds the nullable attributes sub-type (MT variant), sender and receiver scheme, created by and updated by; a `swift_msg` table not created by the library needs the five new columns, see the entity mapping; `fromJson` takes created by and updated by from the status trail, not from the JSON attributes; the new `MessageParty` pairs a sender or receiver with its scheme
   * Feat: IBAN BBAN structures updated to the IBAN Registry Release 103, adding Honduras (HN) and updating BH, BR, BY, DJ, MU and SC
   * Updated apache-commons-lang3 from 3.20.0 to 3.22.0
