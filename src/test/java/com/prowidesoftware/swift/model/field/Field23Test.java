@@ -237,4 +237,18 @@ public class Field23Test extends AbstractFieldTest {
         // GH-361: same value as Field23("A/B"), so the same serialization is expected
         assertEquals("A/B", new Field23().setComponent1("A").setComponent2("B").getValue());
     }
+
+    @Test
+    void testBuildFromComponents_emptyComponents() {
+        // an empty component is treated as absent, as the String constructor does
+        assertEquals("A", new Field23().setComponent1("A").setComponent2("").getValue());
+        assertEquals(
+                "A//C",
+                new Field23()
+                        .setComponent1("A")
+                        .setComponent2("")
+                        .setComponent3("C")
+                        .getValue());
+        assertEquals("", new Field23().setComponent1("").getValue());
+    }
 }

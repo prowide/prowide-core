@@ -226,10 +226,10 @@ public class Field23 extends Field implements Serializable, CurrencyContainer {
     @Override
     public String getValue() {
         final StringBuilder result = new StringBuilder();
-        // components up to the last non-null one, separated by slash, with null components in between left empty
+        // components up to the last non-empty one, separated by slash, with empty components in between left empty
         int last = 0;
         for (int i = 4; i > 0 && last == 0; i--) {
-            if (getComponent(i) != null) {
+            if (StringUtils.isNotEmpty(getComponent(i))) {
                 last = i;
             }
         }
