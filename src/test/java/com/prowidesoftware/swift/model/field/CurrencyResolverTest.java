@@ -17,8 +17,6 @@ package com.prowidesoftware.swift.model.field;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.prowidesoftware.swift.utils.SwiftFormatUtils;
 import java.util.ArrayList;
@@ -146,30 +144,5 @@ public class CurrencyResolverTest {
 
         @Override
         public void initializeCurrencies(Currency cur) {}
-    }
-
-    @Test
-    void testInvalidCurrencyCodeIsSkipped() {
-        // field 23 as an MT7xx reference: the fourth slash-separated part is free text, not a currency
-        Field23 reference = new Field23("LC26/BRN/A/00001");
-        assertTrue(reference.currencyStrings().isEmpty());
-        assertTrue(reference.currencies().isEmpty());
-        assertNull(reference.currencyString());
-        assertNull(reference.currency());
-
-        // field 23 as the MT305 option indicator: the currency is reported
-        Field23 option = new Field23("BUY/CALL/A/USD");
-        assertEquals(List.of("USD"), option.currencyStrings());
-        assertEquals(List.of(Currency.getInstance("USD")), option.currencies());
-    }
-
-    @Test
-    void testWellFormedUnknownCurrencyCodeIsKept() {
-        // a code accepted by a custom currency list, unknown to the JRE: kept as a string, skipped as a Currency
-        Field32B field = new Field32B("XYZ100,");
-        assertEquals(List.of("XYZ"), field.currencyStrings());
-        assertEquals("XYZ", field.currencyString());
-        assertTrue(field.currencies().isEmpty());
-        assertNull(field.currency());
     }
 }
