@@ -202,14 +202,20 @@ public class Field23 extends Field implements Serializable, CurrencyContainer {
     @Override
     public void parse(final String value) {
         init(4);
-        setComponent1(SwiftParseUtils.getTokenFirst(value, null, "/"));
-        String toparse = SwiftParseUtils.getTokenSecondLast(value, "/");
-        if (StringUtils.isNotBlank(toparse)) {
-            setComponent2(SwiftParseUtils.getTokenFirst(toparse, null, "/"));
-            String toparse2 = SwiftParseUtils.getTokenSecondLast(toparse, "/");
-            if (StringUtils.isNotBlank(toparse2)) {
-                setComponent3(SwiftParseUtils.getTokenFirst(toparse2, null, "/"));
-                setComponent4(SwiftParseUtils.getTokenSecondLast(toparse2, "/"));
+        // lossless split: getValue() must return the parsed value, because in most MTs this field is a plain
+        // 16x reference that may contain any number of slashes (GH-361)
+        if (StringUtils.isNotEmpty(value)) {
+            final String[] tokens = value.split("/", 4);
+            int count = tokens.length;
+            if (count > 1 && tokens[count - 1].isEmpty()) {
+                // a trailing slash is kept in the last component, as already done for component 4
+                count--;
+                tokens[count - 1] = tokens[count - 1] + "/";
+            }
+            for (int i = 0; i < count; i++) {
+                if (!tokens[i].isEmpty()) {
+                    setComponent(i + 1, tokens[i]);
+                }
             }
         }
     }
@@ -220,19 +226,18 @@ public class Field23 extends Field implements Serializable, CurrencyContainer {
     @Override
     public String getValue() {
         final StringBuilder result = new StringBuilder();
-        append(result, 1);
-        if (getComponent2() != null || getComponent3() != null || getComponent4() != null) {
-            result.append("/");
-            if (getComponent2() != null) {
-                result.append(getComponent2());
+        // components up to the last non-null one, separated by slash, with null components in between left empty
+        int last = 0;
+        for (int i = 4; i > 0 && last == 0; i--) {
+            if (getComponent(i) != null) {
+                last = i;
             }
-            result.append("/");
-            if (getComponent3() != null) {
-                result.append(getComponent3());
+        }
+        for (int i = 1; i <= last; i++) {
+            if (i > 1) {
+                result.append("/");
             }
-            if (getComponent4() != null) {
-                result.append("/").append(getComponent4());
-            }
+            append(result, i);
         }
         return result.toString();
     }
