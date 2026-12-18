@@ -189,6 +189,7 @@ public class Field98ETest extends AbstractFieldTest {
 
     @Test
     void testRoundTrip() {
-        FieldRoundTripAssert.assertRoundTrip("98E", ":AB12//20260131123045,123/N123045", ":AB12//20260131123045");
+        FieldRoundTripAssert.assertRoundTrip(
+                "98E", ":AB12//20260131123045,123/12", ":AB12//20260131123045,123/N0130", ":AB12//20260131123045");
     }
 }

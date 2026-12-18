@@ -162,4 +162,14 @@ public class CurrencyResolverTest {
         assertEquals(List.of("USD"), option.currencyStrings());
         assertEquals(List.of(Currency.getInstance("USD")), option.currencies());
     }
+
+    @Test
+    void testWellFormedUnknownCurrencyCodeIsKept() {
+        // a code accepted by a custom currency list, unknown to the JRE: kept as a string, skipped as a Currency
+        Field32B field = new Field32B("XYZ100,");
+        assertEquals(List.of("XYZ"), field.currencyStrings());
+        assertEquals("XYZ", field.currencyString());
+        assertTrue(field.currencies().isEmpty());
+        assertNull(field.currency());
+    }
 }

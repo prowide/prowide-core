@@ -15,9 +15,9 @@
  */
 package com.prowidesoftware.swift.model.field;
 
-import com.prowidesoftware.swift.utils.IsoUtils;
 import com.prowidesoftware.swift.utils.ResolverUtils;
 import com.prowidesoftware.swift.utils.SwiftFormatUtils;
+import java.util.ArrayList;
 import java.util.Currency;
 import java.util.List;
 import java.util.Objects;
@@ -29,13 +29,13 @@ public class CurrencyResolver {
      * Returns the list of Currency values (as String) given an MT Field
      *
      * If you want a list of <code>Currency</code>, use <code>currencies</code> instead.
-     * A currency component holding a value that is not a valid ISO 4217 code is skipped; this happens when the same
-     * field has another format in some messages, such as field 23 as a free text reference in category 7.
+     * A currency component whose value does not have the shape of a currency code, three upper case letters, is
+     * skipped; this happens when the same field has another format in some messages, such as field 23 as a free text
+     * reference in category 7. Well-formed codes are returned whether or not the JRE or {@code IsoUtils} knows them.
      *
      * @param f the field
      * @return the list of currencies
      * @see #currencies(Field)
-     * @see IsoUtils#isValidISOCurrency(String)
      */
     public static List<String> currencyStrings(final Field f) {
 
@@ -43,22 +43,36 @@ public class CurrencyResolver {
         Objects.requireNonNull(f);
 
         return ResolverUtils.findWantedType(f.typesPattern(), 'C', f.getComponents()).stream()
-                .filter(CurrencyResolver::isAbsentOrValid)
+                .filter(CurrencyResolver::isAbsentOrCurrencyShape)
                 .collect(Collectors.toList());
     }
 
     /**
-     * An absent component is kept, as before; a present one must be a valid ISO 4217 currency code.
+     * An absent component is kept, as before; a present one must be three upper case letters. The shape is checked
+     * instead of a list of codes, so a code accepted by a custom currency list is not lost.
      */
-    private static boolean isAbsentOrValid(final String code) {
-        return code == null || IsoUtils.getInstance().isValidISOCurrency(code);
+    private static boolean isAbsentOrCurrencyShape(final String code) {
+        if (code == null) {
+            return true;
+        }
+        if (code.length() != 3) {
+            return false;
+        }
+        for (int i = 0; i < 3; i++) {
+            final char c = code.charAt(i);
+            if (c < 'A' || c > 'Z') {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
      * Returns the list of Currency values (as Currency) given an MT Field.
      *
      * If you want a list of currency strings, use <code>currencyStrings</code> instead.
-     * A currency component holding a value that is not a valid ISO 4217 code is skipped instead of failing.
+     * The currency strings are those of {@link #currencyStrings(Field)}; a code the JRE does not know, and therefore
+     * cannot be converted into a {@link Currency}, is skipped instead of failing.
      *
      * @param f the field
      * @return the list of currencies
@@ -69,8 +83,15 @@ public class CurrencyResolver {
         // sanity check
         Objects.requireNonNull(f);
 
-        // currency components, without the values that are not ISO currency codes
-        return currencyStrings(f).stream().map(SwiftFormatUtils::getCurrency).collect(Collectors.toList());
+        final List<Currency> result = new ArrayList<>();
+        for (final String code : currencyStrings(f)) {
+            try {
+                result.add(SwiftFormatUtils.getCurrency(code));
+            } catch (IllegalArgumentException e) {
+                // well-formed code unknown to the JRE, for example one accepted by a custom currency list
+            }
+        }
+        return result;
     }
 
     /**

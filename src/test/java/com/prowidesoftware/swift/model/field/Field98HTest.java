@@ -21,6 +21,6 @@ class Field98HTest {
 
     @Test
     void testRoundTrip() {
-        FieldRoundTripAssert.assertRoundTrip("98H", "123045,123/N123045", "123045");
+        FieldRoundTripAssert.assertRoundTrip("98H", "123045,123/12", "123045,123/N0130", "123045");
     }
 }
