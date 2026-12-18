@@ -411,6 +411,19 @@ apply plugin: 'com.diffplug.spotless'
 spotless {
     java {
         target '**/src/main/java/**/*.java', '**/src/test/java/**/*.java'
+        // contributed by an outside contributor without a Prowide copyright: keeps its original notice
+        targetExclude '**/swift/utils/LineWrapper.java', '**/swift/utils/LineWrapperTest.java'
+        palantirJavaFormat()
+        licenseHeaderFile 'gradle/license-header.txt'
+    }
+    // the java license step skips package-info.java; check those headers separately, keeping the package Javadoc
+    format 'packageInfo', {
+        target 'src/main/java/**/package-info.java', 'src/test/java/**/package-info.java'
+        licenseHeaderFile 'gradle/license-header.txt', '^(/\\*\\*|package )'
+    }
+    // the excluded contributed files are still formatted
+    format 'contributedJava', com.diffplug.gradle.spotless.JavaExtension, {
+        target 'src/main/java/com/prowidesoftware/swift/utils/LineWrapper.java', 'src/test/java/com/prowidesoftware/swift/utils/LineWrapperTest.java'
         palantirJavaFormat()
     }
 }
