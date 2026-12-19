@@ -23,7 +23,8 @@ package com.prowidesoftware.deprecation;
  * @since 7.8.1
  */
 public enum TargetYear {
-    SRU2026,
     SRU2027,
-    SRU2028;
+    SRU2028,
+    SRU2029,
+    SRU2030
 }

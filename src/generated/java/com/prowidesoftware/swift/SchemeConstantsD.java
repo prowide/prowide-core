@@ -1,4 +1,19 @@
-
+/*
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.prowidesoftware.swift;
 
 import com.prowidesoftware.Generated;
@@ -30,13 +45,13 @@ public interface SchemeConstantsD {
     String D = "D";
     String DPLO = "DPLO";
     String DAAC = "DAAC";
-    String DRAW = "DRAW";
     String DENO = "DENO";
     String DBIR = "DBIR";
     String DOMI = "DOMI";
     String DIST = "DIST";
     String DDTE = "DDTE";
     String DFON = "DFON";
+    String DIGPAYSETT = "DIGPAYSETT";
     String DEAL = "DEAL";
     String DEBT = "DEBT";
     String DBNM = "DBNM";
@@ -59,6 +74,7 @@ public interface SchemeConstantsD {
     String DEDI = "DEDI";
     String DSPL = "DSPL";
     String DEVI = "DEVI";
+    String DUTR = "DUTR";
     String DEEM = "DEEM";
     String DSBT = "DSBT";
     String DSSE = "DSSE";
@@ -83,10 +99,12 @@ public interface SchemeConstantsD {
     String DEQ = "DEQ";
     String DES = "DES";
     String DISPAR = "DISPAR";
+    String DPU = "DPU";
+    String DAP = "DAP";
     String DELETE = "DELETE";
     String DIFF = "DIFF";
-    String DGAR = "DGAR";
     String DOCR = "DOCR";
+    String DGAR = "DGAR";
     String DAYS = "DAYS";
     String DEPU = "DEPU";
     String DPAY = "DPAY";
@@ -142,6 +160,7 @@ public interface SchemeConstantsD {
     String DPRG = "DPRG";
     String DQUA = "DQUA";
     String DR01 = "DR01";
+    String DRAW = "DRAW";
     String DRCA = "DRCA";
     String DRCT = "DRCT";
     String DREP = "DREP";

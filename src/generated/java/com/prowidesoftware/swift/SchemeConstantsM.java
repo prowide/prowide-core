@@ -1,4 +1,19 @@
-
+/*
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.prowidesoftware.swift;
 
 import com.prowidesoftware.Generated;
@@ -67,6 +82,10 @@ public interface SchemeConstantsM {
     String MFDV = "MFDV";
     String MET2 = "MET2";
     String MET3 = "MET3";
+    String MCAD = "MCAD";
+    String MPRC = "MPRC";
+    String MKSI = "MKSI";
+    String MKCDETL = "MKCDETL";
     String MVBF = "MVBF";
     String MKTB = "MKTB";
     String MKTP = "MKTP";
@@ -111,7 +130,6 @@ public interface SchemeConstantsM {
     String MODC = "MODC";
     String MONT = "MONT";
     String MONY = "MONY";
-    String MPRC = "MPRC";
     String MPUT = "MPUT";
     String MR01 = "MR01";
     String MRGR = "MRGR";
