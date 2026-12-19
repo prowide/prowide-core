@@ -1,9 +1,14 @@
 # Prowide Core - CHANGELOG
 
-#### 10.3.21 - SNAPSHOT
-  * (GH-361) Fix: field 23 values are kept as parsed, so a reference with a single slash such as `LC26-BRN/00001` in MT7xx no longer gets an extra trailing slash; a trailing slash is kept in the last component
-  * Fix: field values with slashes now round-trip in 95Q and 95U names, 30K with a single date and 34C codes with digits
-  * Feat: `AbstractSwiftMessage` adds the nullable attributes sub-type (MT variant), sender and receiver scheme, created by and updated by; a `swift_msg` table not created by the library needs the five new columns, see the entity mapping; `fromJson` takes created by and updated by from the status trail, not from the JSON attributes; the new `MessageParty` pairs a sender or receiver with its scheme
+#### 10.3.21 - December 2026
+  * (GH-361) Fix: field 23 is serialized as parsed, so a reference with a single slash such as `LC26-BRN/00001` in MT7xx no longer gets an extra trailing slash
+  * Fix: fields 95Q and 95U no longer cut a name containing a double slash, such as `A//B`, at the second `//`
+  * Fix: field 30K with a single date is no longer serialized with a trailing slash
+  * Fix: field 34C amount is parsed correctly when the commission type contains digits, such as `AB12`
+  * Feat: `AbstractSwiftMessage` adds the nullable attributes `subType`, `senderScheme`, `receiverScheme`, `createdBy` and `updatedBy`; a `swift_msg` table not created by the library needs the new columns `sub_type`, `sender_scheme`, `receiver_scheme`, `created_by` and `updated_by`
+  * Feat: new `MessageParty` pairs a sender or receiver with its scheme (null for a BIC), used by the new `senderParty()`, `receiverParty()`, `updateSender` and `updateReceiver` in `AbstractSwiftMessage`, and `senderParty`, `receiverParty` in `MessageMetadataStrategy`
+  * Feat: new `MessageMetadataStrategy#subType`; `DefaultMtMetadataStrategy` returns the MT variant (STP, COV, REMIT), and `MtSwiftMessage` always sets the sub-type from the strategy, clearing it when none
+  * Feat: `createdBy` and `updatedBy` follow the creation user of the first and last status; `MtSwiftMessage.fromJson` takes them from the status trail, not from the JSON
   * Feat: IBAN BBAN structures updated to the IBAN Registry Release 103, adding Honduras (HN) and updating BH, BR, BY, DJ, MU and SC
   * Updated apache-commons-lang3 from 3.20.0 to 3.22.0
   * Updated gson from 2.14.0 to 2.15.0
