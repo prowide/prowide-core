@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class Field259Test extends AbstractFieldTest {
+public class Field259Test {
 
     /**
      * <cat-output-type>
@@ -34,12 +35,6 @@ public class Field259Test extends AbstractFieldTest {
      * VNDZBET2AXXX 0025 9 050823 1548 1552
      */
     private static final String EXAMPLE1_FIELD_259 = "VNDZBET2AXXX0025905082315481552";
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("259", EXAMPLE1_FIELD_259);
-    }
 
     @Test
     public void testParse259Ex1() {
@@ -109,5 +104,11 @@ public class Field259Test extends AbstractFieldTest {
     public void testGetValue1() {
         Field259 f = new Field259(EXAMPLE1_FIELD_259);
         assertEquals(EXAMPLE1_FIELD_259, f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("259", "AAAADEFFAXXX1234126013112301230");
+        FieldRoundTripAssert.assertRoundTrip("259", EXAMPLE1_FIELD_259);
     }
 }

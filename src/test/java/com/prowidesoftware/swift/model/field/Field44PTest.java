@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field44P introduced in SRU2026 (MT 760).
  * Pattern: 65x (single narrative).
  */
-public class Field44PTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("44P", "NARRATIVE LINE");
-    }
+public class Field44PTest {
 
     @Test
     public void testParse() {
@@ -42,5 +37,10 @@ public class Field44PTest extends AbstractFieldTest {
         Field44P f = new Field44P();
         f.setComponent1("PORT OF LOADING");
         assertEquals("PORT OF LOADING", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("44P", "NARRATIVE LINE", "AB/CD", "A//B", "AB:CD", "A/B/C/D/E");
     }
 }

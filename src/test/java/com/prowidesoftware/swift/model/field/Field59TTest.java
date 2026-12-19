@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field59T introduced in SRU2026 (Beneficiary in MT 700/705/707/710/720/740/760/765/767/785).
  * Pattern: 35z (single narrative, max 35 chars).
  */
-public class Field59TTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("59T", "JANE DOE", "BETA CORPORATION LTD");
-    }
+public class Field59TTest {
 
     @Test
     public void testParse() {
@@ -42,5 +37,11 @@ public class Field59TTest extends AbstractFieldTest {
         Field59T f = new Field59T();
         f.setComponent1("DOE JANE");
         assertEquals("DOE JANE", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "59T", "JANE DOE", "BETA CORPORATION LTD", "AB/CD", "A//B", "AB:CD", "A/B/C/D/E");
     }
 }

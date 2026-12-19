@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field78K introduced in SRU2026 (documentary credit narrative in MT 700/707/710/720).
  * Pattern: 65z[$65z]0-29 (up to 30 narrative lines).
  */
-public class Field78KTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("78K", "line1", "line1\nline2\nline3");
-    }
+public class Field78KTest {
 
     @Test
     public void testParse_singleLine() {
@@ -44,5 +39,18 @@ public class Field78KTest extends AbstractFieldTest {
         assertEquals("LINE1", f.getComponent1());
         assertEquals("LINE2", f.getComponent2());
         assertEquals("LINE3", f.getComponent3());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "78K",
+                "line1",
+                "line1\nline2\nline3",
+                "AB/CD",
+                "A//B",
+                "AB:CD",
+                "A/B/C/D/E",
+                "AB/CD\nA//B\nAB:CD\nA/B/C/D/E");
     }
 }

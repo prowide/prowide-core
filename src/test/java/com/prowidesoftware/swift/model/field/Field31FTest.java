@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field31FTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("31F", "a\nb\nc\nd");
-    }
+public class Field31FTest {
 
     @Test
     public void testField31F() {
@@ -60,5 +55,20 @@ public class Field31FTest extends AbstractFieldTest {
         assertNull(f.getComponent1());
         assertEquals("131228", f.getComponent2());
         assertEquals("OSAKA WEEKEND", f.getComponent3());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "31F",
+                "260131/260131//ABCD",
+                "260131",
+                "260131/260131//AB/CD",
+                "260131/260131///ABC",
+                "260131/260131//ABC/",
+                "260131/260131//A//B",
+                "260131/260131//AB:CD",
+                "260131/260131//A/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("31F", "a\nb\nc\nd");
     }
 }

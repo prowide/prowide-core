@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,17 +24,16 @@ import org.junit.jupiter.api.Test;
  * Tests for Field50W introduced in SRU2026.
  * Pattern: &lt;CC&gt; (ISO country code).
  */
-public class Field50WTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("50W", "US", "GB");
-    }
+public class Field50WTest {
 
     @Test
     public void testParse() {
         Field50W f = new Field50W("US");
         assertEquals("US", f.getComponent1());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("50W", "US", "GB");
     }
 }

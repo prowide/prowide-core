@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.junit.jupiter.api.Test;
 
-public class Field57ATest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("57A", "/D/1234\nFOOBAR", "/1234\nFOOBAR", "FOOBAR");
-    }
+public class Field57ATest {
 
     @Test
     public void test_getValue() {
@@ -43,5 +38,20 @@ public class Field57ATest extends AbstractFieldTest {
         f.setComponent2("1234567890");
         f.setComponent3("FOOBARXX");
         assertEquals("/1234567890" + FINWriterVisitor.SWIFT_EOL + "FOOBARXX", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "57A",
+                "/D/ABCD\nAAAADEFFXXX",
+                "AAAADEFFXXX",
+                "/D/AB/CD\nAAAADEFFXXX",
+                "/D//ABC\nAAAADEFFXXX",
+                "/D/ABC/\nAAAADEFFXXX",
+                "/D/A//B\nAAAADEFFXXX",
+                "/D/AB:CD\nAAAADEFFXXX",
+                "/D/A/B/C/D/E\nAAAADEFFXXX");
+        FieldRoundTripAssert.assertRoundTrip("57A", "/D/1234\nFOOBAR", "/1234\nFOOBAR", "FOOBAR");
     }
 }

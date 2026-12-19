@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +22,7 @@ import com.prowidesoftware.swift.io.writer.FINWriterVisitor;
 import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.Test;
 
-public class Field335Test extends AbstractFieldTest {
+public class Field335Test {
 
     /**
      * <report-line>
@@ -38,12 +39,6 @@ public class Field335Test extends AbstractFieldTest {
     private static final String EXAMPLE1_FIELD_335 = "1522010605VNDZBET2AXXX0018000377999BANKBEBBXXXX";
 
     private static final String EXAMPLE2_FIELD_335 = "1800010606BANKBEBBAXXX0008222211100DEUTDEFFXXXX1802";
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("335", EXAMPLE1_FIELD_335, EXAMPLE2_FIELD_335);
-    }
 
     @Test
     public void testParse281() {
@@ -120,5 +115,14 @@ public class Field335Test extends AbstractFieldTest {
         String v = EXAMPLE2_FIELD_335;
         f = new Field335(v);
         assertEquals(Strings.CS.replace(v, "\n", FINWriterVisitor.SWIFT_EOL), f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "335",
+                "1230260131AAAADEFFAXXX1234123456103AAAADEFFAXXX1230",
+                "1230260131AAAADEFFAXXX1234123456103AAAADEFFAXXX");
+        FieldRoundTripAssert.assertRoundTrip("335", EXAMPLE1_FIELD_335, EXAMPLE2_FIELD_335);
     }
 }

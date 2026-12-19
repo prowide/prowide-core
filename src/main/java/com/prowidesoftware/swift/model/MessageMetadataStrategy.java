@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +18,7 @@ package com.prowidesoftware.swift.model;
 
 import java.util.Calendar;
 import java.util.Optional;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * A strategy to extract specific properties of an MT or MX message.
@@ -73,6 +75,34 @@ public interface MessageMetadataStrategy {
      * @since 9.3.19
      */
     default Optional<String> identifier(AbstractMessage message) {
+        return Optional.empty();
+    }
+
+    /**
+     * Extracts the sender as the pair of its identification scheme and its identifier.
+     * This default implementation returns the {@link #sender(AbstractMessage)} as a BIC, with a null scheme.
+     * @since 10.3.21
+     */
+    default Optional<MessageParty> senderParty(AbstractMessage message) {
+        return sender(message).filter(StringUtils::isNotBlank).map(MessageParty::bic);
+    }
+
+    /**
+     * Extracts the receiver as the pair of its identification scheme and its identifier.
+     * This default implementation returns the {@link #receiver(AbstractMessage)} as a BIC, with a null scheme.
+     * @since 10.3.21
+     */
+    default Optional<MessageParty> receiverParty(AbstractMessage message) {
+        return receiver(message).filter(StringUtils::isNotBlank).map(MessageParty::bic);
+    }
+
+    /**
+     * Extracts the sub-type that qualifies the message type, such as the MT variant or the MX business service.
+     * The message sub-type is set to the returned value, and cleared when empty.
+     * This default implementation returns empty.
+     * @since 10.3.21
+     */
+    default Optional<String> subType(AbstractMessage message) {
         return Optional.empty();
     }
 

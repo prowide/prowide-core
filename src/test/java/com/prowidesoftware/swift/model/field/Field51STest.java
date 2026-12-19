@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field51S introduced in SRU2026 (Obligor/Instructing Party in MT 760/767).
  * Pattern: 35z[$35z]0-3 (up to 4 narrative lines, structured).
  */
-public class Field51STest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("51S", "line1", "line1\nline2\nline3\nline4");
-    }
+public class Field51STest {
 
     @Test
     public void testParse_multiLine() {
@@ -38,5 +33,18 @@ public class Field51STest extends AbstractFieldTest {
         assertEquals("ADDR 456 OAK", f.getComponent2());
         assertEquals("CITY PARIS", f.getComponent3());
         assertEquals("COUNTRY FR", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "51S",
+                "line1",
+                "line1\nline2\nline3\nline4",
+                "AB/CD",
+                "A//B",
+                "AB:CD",
+                "A/B/C/D/E",
+                "AB/CD\nA//B\nAB:CD\nA/B/C/D/E");
     }
 }

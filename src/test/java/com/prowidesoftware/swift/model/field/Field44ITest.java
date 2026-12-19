@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field44I introduced in SRU2026 (Incoterms code words for MTs 700/705/707/710).
  * Pattern: 3!a[$70z]0-2.
  */
-public class Field44ITest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("44I", "CIF", "CIF\nDestination Port", "CIF\nDestination Port\nAdditional Info");
-    }
+public class Field44ITest {
 
     @Test
     public void testParse_codeOnly() {
@@ -53,5 +48,16 @@ public class Field44ITest extends AbstractFieldTest {
         assertEquals("CIF", f.getComponent1());
         assertEquals("Destination Port", f.getComponent2());
         assertEquals("Additional Info", f.getComponent3());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "44I",
+                "CIF",
+                "CIF\nDestination Port",
+                "CIF\nDestination Port\nAdditional Info",
+                "CIF\nAB/CD\nA//B",
+                "CIF\nAB:CD");
     }
 }

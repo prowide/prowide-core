@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field59N introduced in SRU2026 (Beneficiary in MT 700/705/707/710/720/740/760/765/767/785).
  * Pattern: 35z[$35z]0-3 (up to 4 narrative lines).
  */
-public class Field59NTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("59N", "line1", "line1\nline2", "line1\nline2\nline3\nline4");
-    }
+public class Field59NTest {
 
     @Test
     public void testParse_singleLine() {
@@ -45,5 +40,19 @@ public class Field59NTest extends AbstractFieldTest {
         assertEquals("123 MAIN STREET", f.getComponent2());
         assertEquals("BRUSSELS", f.getComponent3());
         assertEquals("BE", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "59N",
+                "line1",
+                "line1\nline2",
+                "line1\nline2\nline3\nline4",
+                "AB/CD",
+                "A//B",
+                "AB:CD",
+                "A/B/C/D/E",
+                "AB/CD\nA//B\nAB:CD\nA/B/C/D/E");
     }
 }

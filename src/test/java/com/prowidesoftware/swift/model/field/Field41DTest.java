@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,18 +22,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class Field41DTest extends AbstractFieldTest {
+public class Field41DTest {
     Field41D f = null;
 
     @BeforeEach
     public void setup() {
         f = null;
-    }
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("41D", "ANY BANK\r\nBY NEGOTIATION", "A\r\nB\r\nC\r\nD\r\nE");
     }
 
     @Test
@@ -107,5 +102,50 @@ public class Field41DTest extends AbstractFieldTest {
         String s = "c1\nc5";
         Field41D f = new Field41D(s);
         assertFalse(StringUtils.isEmpty(f.getComponent5()));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "41D",
+                "ABCD\nABCD\nABCD\nABCD",
+                "ABCD\nABCD",
+                "AB/CD\nABCD\nABCD\nABCD",
+                "AB/CD\nABCD",
+                "/ABC\nABCD\nABCD\nABCD",
+                "/ABC\nABCD",
+                "ABC/\nABCD\nABCD\nABCD",
+                "ABC/\nABCD",
+                "A//B\nABCD\nABCD\nABCD",
+                "A//B\nABCD",
+                "AB:CD\nABCD\nABCD\nABCD",
+                "AB:CD\nABCD",
+                "A/B/C/D/E\nABCD\nABCD\nABCD",
+                "A/B/C/D/E\nABCD",
+                "ABCD\nAB/CD\nABCD\nABCD",
+                "ABCD\nAB/CD",
+                "ABCD\n/ABC\nABCD\nABCD",
+                "ABCD\n/ABC",
+                "ABCD\nABC/\nABCD\nABCD",
+                "ABCD\nABC/",
+                "ABCD\nA//B\nABCD\nABCD",
+                "ABCD\nA//B",
+                "ABCD\nAB:CD\nABCD\nABCD",
+                "ABCD\nAB:CD",
+                "ABCD\nA/B/C/D/E\nABCD\nABCD",
+                "ABCD\nA/B/C/D/E",
+                "ABCD\nABCD\nAB/CD\nABCD",
+                "ABCD\nABCD\n/ABC\nABCD",
+                "ABCD\nABCD\nABC/\nABCD",
+                "ABCD\nABCD\nA//B\nABCD",
+                "ABCD\nABCD\nAB:CD\nABCD",
+                "ABCD\nABCD\nA/B/C/D/E\nABCD",
+                "ABCD\nABCD\nABCD\nAB/CD",
+                "ABCD\nABCD\nABCD\n/ABC",
+                "ABCD\nABCD\nABCD\nABC/",
+                "ABCD\nABCD\nABCD\nA//B",
+                "ABCD\nABCD\nABCD\nAB:CD",
+                "ABCD\nABCD\nABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("41D", "ANY BANK\r\nBY NEGOTIATION", "A\r\nB\r\nC\r\nD\r\nE");
     }
 }

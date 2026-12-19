@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -54,7 +55,7 @@ import com.google.gson.JsonParser;
  * <p>Structure definition
  * <ul>
  * 		<li>validation pattern: <code>&lt;DATE4&gt;[/&lt;DATE4&gt;]</code></li>
- * 		<li>parser pattern: <code>S/S</code></li>
+ * 		<li>parser pattern: <code>S[/S]</code></li>
  * 		<li>components pattern: <code>DD</code></li>
  * </ul>
  *
@@ -189,8 +190,9 @@ public class Field30K extends Field implements Serializable, DateContainer {
     public String getValue() {
         final StringBuilder result = new StringBuilder();
         append(result, 1);
-        result.append("/");
-        append(result, 2);
+        if (getComponent2() != null) {
+            result.append("/").append(getComponent2());
+        }
         return result.toString();
     }
 
@@ -243,7 +245,7 @@ public class Field30K extends Field implements Serializable, DateContainer {
      */
     @Override
     public String parserPattern() {
-        return "S/S";
+        return "S[/S]";
     }
 
     /**

@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,13 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class Field57CTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("57C", "/acc/bb");
-    }
+public class Field57CTest {
 
     @Test
     public void testGetComponent1() {
@@ -43,5 +38,12 @@ public class Field57CTest extends AbstractFieldTest {
     public void testGetComponent1c() {
         Field57C f = new Field57C("/acc/bb");
         assertEquals("acc/bb", f.getComponent1());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "57C", "/ABCD", "/AB/CD", "//ABC", "/ABC/", "/A//B", "/AB:CD", "/A/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("57C", "/acc/bb");
     }
 }

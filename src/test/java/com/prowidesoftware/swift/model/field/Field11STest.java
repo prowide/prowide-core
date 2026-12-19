@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,13 +23,7 @@ import java.util.Calendar;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-public class Field11STest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("11S", "195\n121212");
-    }
+public class Field11STest {
 
     @Test
     public void testSerialization2() {
@@ -39,5 +34,11 @@ public class Field11STest extends AbstractFieldTest {
         Tag tag = field11s.asTag();
         String val = tag.getValue();
         assertFalse(StringUtils.isBlank(val));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("11S", "103\n260131\n1234123456", "103\n260131");
+        FieldRoundTripAssert.assertRoundTrip("11S", "195\n121212");
     }
 }

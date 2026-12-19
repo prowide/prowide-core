@@ -1,3 +1,19 @@
+/*
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.prowidesoftware.swift.model;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -500,6 +516,30 @@ public class MtSwiftMessageJsonSchemaTest {
 
         final MtSwiftMessage mt = new MtSwiftMessage(m);
         final String json = mt.toJson();
+        assertTrue(validateSchema(json));
+    }
+
+    @Test
+    public void test_103_withSubTypeSchemesAndStatusUsers() throws Exception {
+        String m = "{1:F01FOOLARB1X0B28683497518}{2:I103ESPBESMMAXXXU2}{3:{119:STP}}{4:\n"
+                + ":20:REFERENCE\n"
+                + ":23B:CRED\n"
+                + ":32A:130204USD1234567,89\n"
+                + ":50A:/12345678901234567890\n"
+                + "CFIMHKH1XXX\n"
+                + ":59:/12345678901234567890\n"
+                + "JOE DOE\n"
+                + ":71A:OUR\n"
+                + "-}";
+
+        final MtSwiftMessage mt = new MtSwiftMessage(m);
+        mt.addStatus(new SwiftMessageStatusInfo("loaded", "alice", "LOADED"));
+        mt.setSenderScheme("USABA");
+        mt.setReceiverScheme("USPID");
+        final String json = mt.toJson();
+        assertTrue(json.contains("\"subType\": \"STP\""));
+        assertTrue(json.contains("\"createdBy\": \"alice\""));
+        assertTrue(json.contains("\"updatedBy\": \"alice\""));
         assertTrue(validateSchema(json));
     }
 }

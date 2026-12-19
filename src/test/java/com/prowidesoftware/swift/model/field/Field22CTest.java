@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field22CTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("22C", "AAAABB122C4CCCCDD", "CNFM2L0007GEBABB");
-    }
+public class Field22CTest {
 
     @Test
     public void testParse22C() {
@@ -80,5 +75,10 @@ public class Field22CTest extends AbstractFieldTest {
         assertEquals("1234", f.getComponent3());
         assertEquals("CCCC", f.getComponent4());
         assertEquals("DD", f.getComponent5());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("22C", "AAAABB122C4CCCCDD", "CNFM2L0007GEBABB");
     }
 }

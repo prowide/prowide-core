@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,13 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class Field34FTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("34F", "aaab123,45");
-    }
+public class Field34FTest {
 
     @Test
     public void testField19AString() {
@@ -100,5 +95,11 @@ public class Field34FTest extends AbstractFieldTest {
         assertEquals("b", f.getComponent2());
         assertEquals("123,45", f.getComponent3());
         assertEquals(new BigDecimal("123.45"), f.getComponent3AsBigDecimal());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("34F", "USDD1234,5", "USD1234,5");
+        FieldRoundTripAssert.assertRoundTrip("34F", "aaab123,45");
     }
 }

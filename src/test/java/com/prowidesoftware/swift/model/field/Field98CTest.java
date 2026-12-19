@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,15 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-public class Field98CTest extends AbstractFieldTest {
+public class Field98CTest {
     private static final transient java.util.logging.Logger log =
             java.util.logging.Logger.getLogger(Field98CTest.class.getName());
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("98C", ":abc//12121212242424");
-    }
 
     @Test
     public void testField98CString() {
@@ -100,5 +95,11 @@ public class Field98CTest extends AbstractFieldTest {
         assertEquals("abc", f.getComponent1());
         assertEquals("12121212", f.getComponent2());
         assertEquals("242424", f.getComponent3());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("98C", ":AB12//20260131123045");
+        FieldRoundTripAssert.assertRoundTrip("98C", ":abc//12121212242424");
     }
 }

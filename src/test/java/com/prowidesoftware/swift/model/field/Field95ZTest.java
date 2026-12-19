@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field95Z introduced in SRU2026.
  * Pattern: :4!c//&lt;CC&gt;/35x$35x[$35x]0-3 — qualifier + country code + town name + name/address (up to 4 lines).
  */
-public class Field95ZTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("95Z", ":OWND//US/NEW YORK\nACME CORP\n123 BROADWAY");
-    }
+public class Field95ZTest {
 
     @Test
     public void testParse() {
@@ -48,5 +43,14 @@ public class Field95ZTest extends AbstractFieldTest {
         assertEquals("US", f.getComponent2());
         assertEquals("NEW YORK", f.getComponent3());
         assertEquals("ACME CORP", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "95Z",
+                ":OWND//US/NEW YORK\nACME CORP\n123 BROADWAY",
+                ":OWND//US/TOWN\nNAME",
+                ":OWND//US/AB/CD\nA//B\nAB:CD\nA/B/C/D/E");
     }
 }

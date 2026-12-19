@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,11 +20,33 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-public class Field94GTest extends AbstractFieldTest {
+public class Field94GTest {
 
-    @Override
     @Test
-    public void testSerialization() {
-        testSerializationImpl("94G", ":PACO//Settled\nFully paid 49896.00 USD", ":SUBB//TYPE OF SAFEKEEPING/GS");
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "94G",
+                ":AB12//ABCD\nABCD",
+                ":AB12//ABCD",
+                ":AB12//AB/CD\nABCD",
+                ":AB12//AB/CD",
+                ":AB12///ABC\nABCD",
+                ":AB12///ABC",
+                ":AB12//ABC/\nABCD",
+                ":AB12//ABC/",
+                ":AB12//A//B\nABCD",
+                ":AB12//A//B",
+                ":AB12//AB:CD\nABCD",
+                ":AB12//AB:CD",
+                ":AB12//A/B/C/D/E\nABCD",
+                ":AB12//A/B/C/D/E",
+                ":AB12//ABCD\nAB/CD",
+                ":AB12//ABCD\n/ABC",
+                ":AB12//ABCD\nABC/",
+                ":AB12//ABCD\nA//B",
+                ":AB12//ABCD\nAB:CD",
+                ":AB12//ABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip(
+                "94G", ":PACO//Settled\nFully paid 49896.00 USD", ":SUBB//TYPE OF SAFEKEEPING/GS");
     }
 }

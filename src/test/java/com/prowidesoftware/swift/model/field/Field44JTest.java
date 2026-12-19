@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,18 +21,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class Field44JTest extends AbstractFieldTest {
+public class Field44JTest {
     Field44J f = null;
 
     @BeforeEach
     public void setup() {
         f = null;
-    }
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("44J", "US/FOOBAR");
     }
 
     @Test
@@ -58,5 +53,11 @@ public class Field44JTest extends AbstractFieldTest {
     public void testGetValue2() {
         f = new Field44J("NL");
         assertEquals("NL", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "44J", "US/FOOBAR", "US", "US/AB/CD", "US//ABC", "US/ABC/", "US/A//B", "US/AB:CD");
     }
 }

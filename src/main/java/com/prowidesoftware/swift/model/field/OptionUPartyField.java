@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -88,7 +89,7 @@ public abstract class OptionUPartyField extends Field {
         List<String> lines = SwiftParseUtils.getLines(value);
         if (!lines.isEmpty()) {
             setComponent(1, SwiftParseUtils.getTokenFirst(lines.get(0), ":", "//"));
-            setComponent(2, SwiftParseUtils.getTokenSecond(lines.get(0), "//"));
+            setComponent(2, SwiftParseUtils.getTokenSecondLast(lines.get(0), "//"));
         }
         SwiftParseUtils.setComponentsFromLines(this, 3, null, 1, lines);
     }

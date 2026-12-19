@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field50I introduced in SRU2026.
  * Pattern: 35z[$35z]0-3 (up to 4 narrative lines).
  */
-public class Field50ITest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("50I", "line1", "line1\nline2");
-    }
+public class Field50ITest {
 
     @Test
     public void testParse_multiLine() {
@@ -38,5 +33,11 @@ public class Field50ITest extends AbstractFieldTest {
         assertEquals("ADDRESS", f.getComponent2());
         assertEquals("CITY", f.getComponent3());
         assertEquals("COUNTRY", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "50I", "line1", "line1\nline2", "AB/CD", "A//B", "AB:CD", "A/B/C/D/E", "AB/CD\nA//B\nAB:CD\nA/B/C/D/E");
     }
 }

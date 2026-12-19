@@ -1,5 +1,20 @@
 # Prowide Core - CHANGELOG
 
+### 10.4.6 - December 2026
+  * (GH-361) Fix: field 23 is serialized as parsed, so a reference with a single slash such as `LC26-BRN/00001` in MT7xx no longer gets an extra trailing slash
+  * Fix: fields 95Q and 95U no longer cut a name containing a double slash, such as `A//B`, at the second `//`
+  * Fix: field 30K with a single date is no longer serialized with a trailing slash
+  * Fix: field 34C amount is parsed correctly when the commission type contains digits, such as `AB12`
+  * Feat: `AbstractSwiftMessage` adds the nullable attributes `subType`, `senderScheme`, `receiverScheme`, `createdBy` and `updatedBy`; a `swift_msg` table not created by the library needs the new columns `sub_type`, `sender_scheme`, `receiver_scheme`, `created_by` and `updated_by`
+  * Feat: new `MessageParty` pairs a sender or receiver with its scheme (null for a BIC), used by the new `senderParty()`, `receiverParty()`, `updateSender` and `updateReceiver` in `AbstractSwiftMessage`, and `senderParty`, `receiverParty` in `MessageMetadataStrategy`
+  * Feat: new `MessageMetadataStrategy#subType`; `DefaultMtMetadataStrategy` returns the MT variant (STP, COV, REMIT), and `MtSwiftMessage` always sets the sub-type from the strategy, clearing it when none
+  * Feat: `createdBy` and `updatedBy` follow the creation user of the first and last status; `MtSwiftMessage.fromJson` takes them from the status trail, not from the JSON
+  * Feat: IBAN BBAN structures updated to the IBAN Registry Release 103, adding Honduras (HN) and updating BH, BR, BY, DJ, MU and SC
+  * Updated apache-commons-lang3 from 3.20.0 to 3.22.0
+  * Updated gson from 2.14.0 to 2.15.0
+
+  SRU2025-10.3.21 carries the same changes as this version, without the SRU2026 model revision.
+
 ### 10.4.5 - October 2026
   * Fix: the message nested in the block 4 of the system messages MT021, MT056 and MT096 is no longer truncated at the first closing brace, so these messages are parsed and written back intact; the tag value is read balancing the curly braces for the tag names where SWIFT defines nested blocks (the block identifiers 1 to 5 and the field 270), while any other tag keeps the historical reading, ending at the first closing brace
   * Fix: MT300 subsequence D1, field 57a is mandatory and the subsequence itself is mandatory within sequence D. `MT300.SequenceD1` is now delimited by 17A..57a with 58a as the only optional tail, where it previously ended at 32B and took 53a, 56a, 57a and 58a as tail

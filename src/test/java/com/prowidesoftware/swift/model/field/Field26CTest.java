@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,13 +26,7 @@ import org.junit.jupiter.api.Test;
  *
  * @since 6.4
  */
-public class Field26CTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("26C", "A/B/CCCCCDDDDEEEE");
-    }
+public class Field26CTest {
 
     /**
      * [S]/S/5!a4!aS[//S]
@@ -146,5 +141,10 @@ public class Field26CTest extends AbstractFieldTest {
         f.setForm("FFFFFFFF");
         assertEquals("EEEE", f.getComponent5());
         assertEquals("FFFFFFFF", f.getComponent6());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("26C", "A/B/CCCCCDDDDEEEE");
     }
 }

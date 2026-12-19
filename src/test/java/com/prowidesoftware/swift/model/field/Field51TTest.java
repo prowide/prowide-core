@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,17 +24,17 @@ import org.junit.jupiter.api.Test;
  * Tests for Field51T introduced in SRU2026 (Obligor/Instructing Party in MT 760/767).
  * Pattern: 35z (single narrative, max 35 chars).
  */
-public class Field51TTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("51T", "OBLIGOR NAME", "INSTRUCTING PARTY LTD");
-    }
+public class Field51TTest {
 
     @Test
     public void testParse() {
         Field51T f = new Field51T("OBLIGOR NAME");
         assertEquals("OBLIGOR NAME", f.getComponent1());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "51T", "OBLIGOR NAME", "INSTRUCTING PARTY LTD", "AB/CD", "A//B", "AB:CD", "A/B/C/D/E");
     }
 }

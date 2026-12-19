@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -193,7 +194,8 @@ public class Field34C extends Field implements Serializable, MonetaryAmountConta
                 setComponent3(prefix);
             }
         }
-        setComponent4(SwiftParseUtils.getNumericSuffix(value));
+        // the amount is taken after the code, which may contain digits
+        setComponent4(SwiftParseUtils.getNumericSuffix(toparse));
     }
 
     /**

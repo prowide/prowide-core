@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import org.junit.jupiter.api.Test;
  * Tests for Field45H introduced in SRU2026 (description of goods in MT 700/705/707/710/720/760).
  * Pattern: 65x (single narrative, max 65 chars).
  */
-public class Field45HTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("45H", "DESCRIPTION OF GOODS", "ELECTRONIC EQUIPMENT AS PER INVOICE 12345");
-    }
+public class Field45HTest {
 
     @Test
     public void testParse() {
@@ -42,5 +37,17 @@ public class Field45HTest extends AbstractFieldTest {
         Field45H f = new Field45H();
         f.setComponent1("MACHINERY PARTS");
         assertEquals("MACHINERY PARTS", f.getValue());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "45H",
+                "DESCRIPTION OF GOODS",
+                "ELECTRONIC EQUIPMENT AS PER INVOICE 12345",
+                "AB/CD",
+                "A//B",
+                "AB:CD",
+                "A/B/C/D/E");
     }
 }

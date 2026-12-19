@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,17 +26,7 @@ import org.junit.jupiter.api.Test;
  * :4!c//&lt;DATE4&gt;&lt;TIME2&gt;[,3n][/[N]&lt;TIME3&gt;]//&lt;DATE4&gt;&lt;TIME2&gt;[,3n][/[N]&lt;TIME3&gt;]
  * i.e. the two date/time blocks are separated by "//" and the fractional seconds use a "," prefix.
  */
-public class Field69GTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl(
-                "69G",
-                ":TRDP//20260101120000//20260102120000",
-                ":TRDP//20260101120000,500//20260102120000,250",
-                ":TRDP//20260101120000,500/N1230//20260102120000,250/N0100");
-    }
+public class Field69GTest {
 
     @Test
     public void testParse_simple() {
@@ -70,5 +61,15 @@ public class Field69GTest extends AbstractFieldTest {
         assertEquals("456", f.getComponent9());
         assertEquals("N", f.getComponent10());
         assertEquals("0700", f.getComponent11());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "69G",
+                ":TRDP//20260101120000//20260102120000",
+                ":TRDP//20260101120000,500//20260102120000,250",
+                ":TRDP//20260101120000,500/N1230//20260102120000,250/N0100",
+                ":TRDP//20260101120000/0200//20260102120000/N0100");
     }
 }

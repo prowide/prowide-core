@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,13 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 
-public class Field69BTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("69B", ":ABC//20111224131415/20111019142534");
-    }
+public class Field69BTest {
 
     @Test
     public void testParse69B() {
@@ -125,5 +120,11 @@ public class Field69BTest extends AbstractFieldTest {
         assertEquals(14, f.getComponent5AsCalendar().get(Calendar.HOUR_OF_DAY));
         assertEquals(25, f.getComponent5AsCalendar().get(Calendar.MINUTE));
         assertEquals(34, f.getComponent5AsCalendar().get(Calendar.SECOND));
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("69B", ":AB12//20260131123045/20260131123045");
+        FieldRoundTripAssert.assertRoundTrip("69B", ":ABC//20111224131415/20111019142534");
     }
 }

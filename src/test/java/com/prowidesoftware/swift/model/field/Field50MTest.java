@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,17 +24,17 @@ import org.junit.jupiter.api.Test;
  * Tests for Field50M introduced in SRU2026.
  * Pattern: 35z (single narrative, max 35 chars).
  */
-public class Field50MTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("50M", "JOHN SMITH", "ACME CORPORATION LTD");
-    }
+public class Field50MTest {
 
     @Test
     public void testParse() {
         Field50M f = new Field50M("JOHN SMITH");
         assertEquals("JOHN SMITH", f.getComponent1());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "50M", "JOHN SMITH", "ACME CORPORATION LTD", "AB/CD", "A//B", "AB:CD", "A/B/C/D/E");
     }
 }

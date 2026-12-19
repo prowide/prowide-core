@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,13 +26,7 @@ import org.junit.jupiter.api.Test;
  *
  * @since 6.0
  */
-public class Field14STest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("14S", "EMT00", "CHF01/1400/GBLO", "GBP01/1000/USNY");
-    }
+public class Field14STest {
 
     @Test
     public void testField14SRateSource() {
@@ -83,5 +78,11 @@ public class Field14STest extends AbstractFieldTest {
         assertEquals("/1000/USNY", f.getTimeAndLocation());
         assertEquals("1000", f.getComponent3());
         assertEquals("USNY", f.getComponent4());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("14S", "ABC12/1230/AB12", "ABC12");
+        FieldRoundTripAssert.assertRoundTrip("14S", "EMT00", "CHF01/1400/GBLO", "GBP01/1000/USNY");
     }
 }

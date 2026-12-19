@@ -1,5 +1,6 @@
 /*
- * Copyright 20062026 Prowide
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,13 +25,7 @@ import org.junit.jupiter.api.Test;
  * Definition (swift_fields.csv l.432): {@code 59,E,B,S,<BIC>} — a single
  * {@code <CONNECTED/NON-CONNECTED BIC>} component ("Identifier Code").
  */
-public class Field59ETest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("59E", "ABNANL2A", "ABNANL2AXXX");
-    }
+public class Field59ETest {
 
     @Test
     public void testParse() {
@@ -42,5 +37,10 @@ public class Field59ETest extends AbstractFieldTest {
     public void testParse_full11() {
         Field59E f = new Field59E("ABNANL2AXXX");
         assertEquals("ABNANL2AXXX", f.getComponent1());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip("59E", "ABNANL2A", "ABNANL2AXXX");
     }
 }

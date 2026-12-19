@@ -1,5 +1,6 @@
 /*
  * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,13 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
-public class Field53BTest extends AbstractFieldTest {
-
-    @Override
-    @Test
-    public void testSerialization() {
-        testSerializationImpl("53B", "/00010001380002000114", "/D/1234/56", "/D\nabcd");
-    }
+public class Field53BTest {
 
     @Test
     public void test53B() {
@@ -92,5 +87,25 @@ public class Field53BTest extends AbstractFieldTest {
         assertEquals("00010001380002000114", f.getAccount());
         assertNull(f.getDCMark());
         assertNull(f.getComponent3());
+    }
+
+    @Test
+    void testRoundTrip() {
+        FieldRoundTripAssert.assertRoundTrip(
+                "53B",
+                "/D/ABCD\nABCD",
+                "/D/AB/CD\nABCD",
+                "/D//ABC\nABCD",
+                "/D/ABC/\nABCD",
+                "/D/A//B\nABCD",
+                "/D/AB:CD\nABCD",
+                "/D/A/B/C/D/E\nABCD",
+                "/D/ABCD\nAB/CD",
+                "/D/ABCD\n/ABC",
+                "/D/ABCD\nABC/",
+                "/D/ABCD\nA//B",
+                "/D/ABCD\nAB:CD",
+                "/D/ABCD\nA/B/C/D/E");
+        FieldRoundTripAssert.assertRoundTrip("53B", "/00010001380002000114", "/D/1234/56", "/D\nabcd");
     }
 }

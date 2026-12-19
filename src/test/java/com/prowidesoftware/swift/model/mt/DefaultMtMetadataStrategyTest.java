@@ -1,13 +1,33 @@
+/*
+ * Copyright 2006 Prowide
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.prowidesoftware.swift.model.mt;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.prowidesoftware.swift.model.AbstractMessage;
+import com.prowidesoftware.swift.model.MessageMetadataStrategy;
+import com.prowidesoftware.swift.model.MessageParty;
 import com.prowidesoftware.swift.model.Money;
 import com.prowidesoftware.swift.model.MtSwiftMessage;
 import com.prowidesoftware.swift.model.SwiftMessageUtils;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Calendar;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class DefaultMtMetadataStrategyTest {
@@ -241,5 +261,89 @@ class DefaultMtMetadataStrategyTest {
 
         // sender BIC cannot be parsed from the malformed block 2
         assertNull(mt.getSender());
+    }
+
+    @Test
+    public void testSubTypeIsTheVariantAndIsClearedWhenTheMessageHasNone() {
+        final String body = "{4:\n" + ":20:REF\n" + ":23B:CRED\n" + ":32A:090903USD23453,\n" + "-}";
+        MtSwiftMessage mt =
+                MtSwiftMessage.parse("{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{3:{119:STP}}" + body);
+        assertEquals("fin.103.STP", mt.getIdentifier());
+        assertEquals("STP", mt.getSubType());
+
+        mt.updateFromFIN("{1:F01AAAAUS33AXXX0344000050}{2:I202BBBBUS33XXXXN}{3:{119:COV}}" + body);
+        assertEquals("COV", mt.getSubType());
+
+        mt.updateFromFIN("{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}" + body);
+        assertEquals("fin.103", mt.getIdentifier());
+        assertNull(mt.getSubType());
+    }
+
+    @Test
+    public void testSenderAndReceiverAreBicsWithNoScheme() {
+        MtSwiftMessage mt =
+                MtSwiftMessage.parse("{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{4:\n" + ":20:REF\n" + "-}");
+        assertEquals(MessageParty.bic("AAAAUS33XXX"), mt.senderParty());
+        assertEquals(MessageParty.bic("BBBBUS33XXX"), mt.receiverParty());
+        assertNull(mt.getSenderScheme());
+        assertNull(mt.getReceiverScheme());
+    }
+
+    @Test
+    public void testCustomStrategyWithoutTheNewMethodsKeepsWorking() {
+        // a strategy written before senderParty, receiverParty and subType existed
+        MessageMetadataStrategy legacy = new DefaultMtMetadataStrategy() {
+            @Override
+            public Optional<String> sender(AbstractMessage message) {
+                return Optional.of("CCCCUS33XXX");
+            }
+
+            @Override
+            public Optional<String> subType(AbstractMessage message) {
+                return Optional.empty();
+            }
+        };
+        MtSwiftMessage mt = new MtSwiftMessage(
+                "{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{3:{119:STP}}{4:\n" + ":20:REF\n" + "-}", legacy);
+        assertEquals("CCCCUS33XXX", mt.getSender());
+        assertNull(mt.getSenderScheme());
+        assertNull(mt.getSubType());
+    }
+
+    @Test
+    public void testStrategyImplementingTheInterfaceWithSenderOnly() {
+        // written against the interface before senderParty, receiverParty and subType existed
+        MessageMetadataStrategy legacy = new MessageMetadataStrategy() {
+            @Override
+            public Optional<String> reference(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<Money> amount(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<Calendar> valueDate(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<Calendar> tradeDate(AbstractMessage message) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<String> sender(AbstractMessage message) {
+                return Optional.of("CCCCUS33XXX");
+            }
+        };
+        MtSwiftMessage mt = new MtSwiftMessage(
+                "{1:F01AAAAUS33AXXX0344000050}{2:I103BBBBUS33XXXXN}{3:{119:STP}}{4:\n" + ":20:REF\n" + "-}", legacy);
+        assertEquals("CCCCUS33XXX", mt.getSender());
+        assertNull(mt.getSenderScheme());
+        // the sub-type comes from the strategy only, so such a strategy yields none
+        assertNull(mt.getSubType());
     }
 }
