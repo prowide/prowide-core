@@ -3,11 +3,12 @@
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in this project, or in a third-party
-component distributed with it, please report it privately to:
+component distributed with it, please report it privately through our
+vulnerability report form:
 
-**cybersecurity@prowidesoftware.com**
+**<https://www.prowidesoftware.com/report-vulnerability>**
 
-This is Prowide's contact address for reporting vulnerabilities and security
+This is Prowide's contact point for reporting vulnerabilities and security
 incidents in our products.
 
 Please do not report security vulnerabilities through public GitHub issues,
