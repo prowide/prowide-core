@@ -16,8 +16,11 @@
  */
 package com.prowidesoftware.swift.model.mt.mt5xx;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -59,5 +62,48 @@ public class MT535Test {
         m.append(MT535.SequenceB1b.newInstance());
         m.append(MT535.SequenceB1c.newInstance());
         assertTrue(m.getSequenceB1b1List().isEmpty());
+    }
+
+    /**
+     * A quantity breakdown reported in a sub-balance (B1b1) is not a breakdown of the financial instrument (B1c)
+     */
+    @Test
+    public void testSequenceB1cDoesNotIncludeB1b1() {
+        String fin = "{1:F01AAAABEBBAXXX0000000000}{2:I535BBBBDEFFXXXXN}{4:\r\n"
+                + ":16R:SUBSAFE\r\n"
+                + ":16R:FIN\r\n"
+                + ":35B:ISIN DE0005140008\r\n"
+                + ":93B::AGGR//UNIT/1000,\r\n"
+                + ":16R:SUBBAL\r\n"
+                + ":93C::RSTR//UNIT/NAVL/300,\r\n"
+                + ":16R:BREAK\r\n"
+                + ":13B::LOTS//SUB1\r\n"
+                + ":16S:BREAK\r\n"
+                + ":16S:SUBBAL\r\n"
+                + ":16R:BREAK\r\n"
+                + ":13B::LOTS//FIN1\r\n"
+                + ":16S:BREAK\r\n"
+                + ":16S:FIN\r\n"
+                + ":16R:FIN\r\n"
+                + ":35B:ISIN DE0005190003\r\n"
+                + ":93B::AGGR//UNIT/50,\r\n"
+                + ":16R:SUBBAL\r\n"
+                + ":93C::RSTR//UNIT/NAVL/50,\r\n"
+                + ":16R:BREAK\r\n"
+                + ":13B::LOTS//SUB2\r\n"
+                + ":16S:BREAK\r\n"
+                + ":16S:SUBBAL\r\n"
+                + ":16S:FIN\r\n"
+                + ":16S:SUBSAFE\r\n"
+                + "-}";
+        MT535 m = MT535.parse(fin);
+
+        List<String> b1b1 =
+                m.getSequenceB1b1List().stream().map(s -> s.getTagValue("13B")).collect(Collectors.toList());
+        assertEquals(List.of(":LOTS//SUB1", ":LOTS//SUB2"), b1b1);
+
+        List<String> b1c =
+                m.getSequenceB1cList().stream().map(s -> s.getTagValue("13B")).collect(Collectors.toList());
+        assertEquals(List.of(":LOTS//FIN1"), b1c);
     }
 }
