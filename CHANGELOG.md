@@ -1,5 +1,8 @@
 # Prowide Core - CHANGELOG
 
+#### 10.3.22 - SNAPSHOT
+  * Fix: `MT535#getSequenceB1cList()` no longer returns the quantity breakdowns of the sub-balances (sequence B1b1), which share the `BREAK` delimiter, along with those of the financial instrument
+
 #### 10.3.21 - December 2026
   * (GH-361) Fix: field 23 is serialized as parsed, so a reference with a single slash such as `LC26-BRN/00001` in MT7xx no longer gets an extra trailing slash
   * Fix: fields 95Q and 95U no longer cut a name containing a double slash, such as `A//B`, at the second `//`
