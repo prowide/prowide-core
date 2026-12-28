@@ -59,8 +59,10 @@ public class SequenceUtils {
 
     public static List<MT535.SequenceB1c> resolveMT535GetSequenceB1cList_sru2025(final MT535 mt) {
         final List<MT535.SequenceB1c> result = new ArrayList<>();
-        for (final SwiftTagListBlock seq :
-                resolveNotUniqueSeparator(mt.getSequenceB1List(), MT535.SequenceB1c.START_END_16RS)) {
+        // B1b1 is nested in B1b and has the same delimiter as B1c, so we first remove B1b to avoid ambiguity
+        final SwiftTagListBlock b1WithoutB1b =
+                join(mt.getSequenceB1List()).removeSubBlocks(MT535.SequenceB1b.START_END_16RS);
+        for (final SwiftTagListBlock seq : resolveNotUniqueSeparator(b1WithoutB1b, MT535.SequenceB1c.START_END_16RS)) {
             final MT535.SequenceB1c s = MT535.SequenceB1c.newInstance();
             s.clear().append(seq);
             result.add(s);
