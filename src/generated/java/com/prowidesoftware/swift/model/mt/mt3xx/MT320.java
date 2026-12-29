@@ -129,7 +129,7 @@ Sequence H (O)<ul><li class="field">Field 15 H (M)</li>
 Sequence I (O)<ul><li class="field">Field 15 I (M)</li>
 <li class="field">Field 18 A (M)</li>
 <li class="sequence">
-Sequence _I1 (O) (repetitive)<ul><li class="field">Field 30 F (M)</li>
+Sequence _I1 (M) (repetitive)<ul><li class="field">Field 30 F (M)</li>
 <li class="field">Field 32 H (M)</li>
 </ul></li>
 <li class="field">Field 53 A,D,J (O)</li>
@@ -141,7 +141,7 @@ Sequence _I1 (O) (repetitive)<ul><li class="field">Field 30 F (M)</li>
 
  *
  * <p>
- * This source code is specific to release <strong>SRU 2025</strong>
+ * This source code is specific to release <strong>SRU 2026</strong>
  * <p>
  * For additional resources check <a href="https://www.prowidesoftware.com/resources">https://www.prowidesoftware.com/resources</a>
  */
@@ -150,7 +150,7 @@ public class MT320 extends AbstractMT implements Serializable {
 	/**
 	 * Constant identifying the SRU to which this class belongs to.
 	 */
-	public static final int SRU = 2025;
+	public static final int SRU = 2026;
 	private static final long serialVersionUID = 1L;
 	private static final java.util.logging.Logger log = java.util.logging.Logger.getLogger(MT320.class.getName());
 	

@@ -81,8 +81,11 @@ Sequence C (O)<ul><li class="field">Field 77 D (O)</li>
  * This source code is specific to release <strong>SRU 2025</strong>
  * <p>
  * For additional resources check <a href="https://www.prowidesoftware.com/resources">https://www.prowidesoftware.com/resources</a>
+ *
+ * @deprecated MT516 was retired from the SWIFT standard in SRU after 2025. This class is kept for backward compatibility only and will not be updated.
  */
 @Generated
+@Deprecated
 public class MT516 extends AbstractMT implements Serializable {
 	/**
 	 * Constant identifying the SRU to which this class belongs to.
